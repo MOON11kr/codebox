@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT & Robotics with Python - Complete Guide | Code with Karishma</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #2C3E50;
+        }
+
+        /* ========== MAIN NAVIGATION ========== */
+        .main-nav {
+            background: white;
+            padding: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid #FFD93D;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FF6B6B, #4ECDC4);
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-item {
+            padding: 10px 18px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            font-size: 0.95rem;
+        }
+
+        .nav-item:hover { transform: translateY(-2px); }
+        .nav-item.python { background: #4ECDC4; color: white; }
+        .nav-item.oop { background: #9B59B6; color: white; }
+        .nav-item.dsa { background: #FF6B6B; color: white; }
+        .nav-item.memory { background: #3498db; color: white; }
+        .nav-item.programs { background: #F39C12; color: white; }
+        .nav-item.maths { background: #2C3E50; color: white; }
+        .nav-item.iot { background: #27AE60; color: white; }
+        .nav-item.active { border: 4px solid #FFD93D; transform: scale(1.05); }
+
+        /* ========== PAGE HEADER ========== */
+        .page-header {
+            background: linear-gradient(135deg, #27AE60 0%, #2ECC71 100%);
+            color: white;
+            text-align: center;
+            padding: 2.5rem;
+            border-bottom: 5px solid #FFD93D;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 4px 4px 0 #1E8449;
+        }
+
+        .page-header p {
+            font-size: 1.4rem;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 40px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        /* ========== TOPIC TABS ========== */
+        .topic-tabs {
+            max-width: 1200px;
+            margin: 30px auto;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 0 20px;
+        }
+
+        .topic-tab {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+            color: #2C3E50;
+            border: 3px solid #27AE60;
+        }
+
+        .topic-tab:hover {
+            background: #27AE60;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .topic-tab.active {
+            background: #27AE60;
+            color: white;
+            box-shadow: 0 5px 0 #1E8449;
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .topic-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .topic-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: white;
+            margin: 40px 0 20px;
+            text-shadow: 3px 3px 0 #27AE60;
+            text-align: center;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        /* Concept Card */
+        .concept-card {
+            background: white;
+            border-radius: 50px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border: 5px solid #27AE60;
+            transition: all 0.3s;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 4px dashed #FFD93D;
+            padding-bottom: 15px;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            background: #F0F7FF;
+            width: 80px;
+            height: 80px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #27AE60;
+        }
+
+        .card-header h3 {
+            font-size: 2rem;
+            color: #27AE60;
+            flex: 1;
+        }
+
+        /* Formula Box */
+        .formula-box {
+            background: #27AE60;
+            border-radius: 30px;
+            padding: 20px;
+            margin: 20px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .formula-box div {
+            margin: 10px 0;
+            font-size: 1.2rem;
+        }
+
+        .formula-box .big {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #FFD93D;
+        }
+
+        /* Visual Container */
+        .visual-container {
+            background: #F0F7FF;
+            border-radius: 30px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 3px solid #27AE60;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ========== ROBOT SIMULATION ========== */
+        .robot-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 20px auto;
+            background: #2C3E50;
+            border-radius: 30px;
+            border: 4px solid #FFD93D;
+            overflow: hidden;
+        }
+
+        .robot {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: #FF6B6B;
+            border-radius: 25px;
+            top: 125px;
+            left: 125px;
+            transition: all 0.3s;
+            border: 4px solid white;
+            box-shadow: 0 0 20px #FF6B6B;
+            z-index: 10;
+        }
+
+        .robot::after {
+            content: "🤖";
+            position: absolute;
+            font-size: 30px;
+            top: -25px;
+            left: 10px;
+        }
+
+        .obstacle {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #FFD93D;
+            border-radius: 10px;
+            border: 3px solid white;
+        }
+
+        .target {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #4ECDC4;
+            border-radius: 50%;
+            border: 4px solid white;
+            animation: pulse 1s infinite;
+        }
+
+        .target::after {
+            content: "⭐";
+            position: absolute;
+            font-size: 20px;
+            top: 10px;
+            left: 10px;
+        }
+
+        .sensor-beam {
+            position: absolute;
+            height: 2px;
+            background: rgba(255, 217, 61, 0.5);
+            transform-origin: left center;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* ========== CIRCUIT SIMULATION ========== */
+        .circuit-container {
+            background: #2C3E50;
+            padding: 30px;
+            border-radius: 40px;
+            border: 4px solid #FFD93D;
+            margin: 20px 0;
+        }
+
+        .led {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #95A5A6;
+            border: 4px solid white;
+            margin: 10px auto;
+            transition: all 0.3s;
+        }
+
+        .led.on {
+            background: #FF6B6B;
+            box-shadow: 0 0 30px #FF6B6B;
+        }
+
+        .led.off {
+            background: #34495E;
+        }
+
+        .sensor-bar {
+            width: 100%;
+            height: 20px;
+            background: #34495E;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+            border: 2px solid white;
+        }
+
+        .sensor-fill {
+            height: 100%;
+            width: 0%;
+            background: #4ECDC4;
+            transition: width 0.3s;
+        }
+
+        .button-press {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #FF6B6B;
+            border: 5px solid white;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #C0392B;
+            transition: all 0.1s;
+            margin: 10px auto;
+        }
+
+        .button-press:active {
+            transform: translateY(8px);
+            box-shadow: none;
+        }
+
+        /* ========== ENVIRONMENTAL MONITOR ========== */
+        .gauge {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: #2C3E50;
+            border: 6px solid #FFD93D;
+            margin: 20px auto;
+            position: relative;
+        }
+
+        .gauge-fill {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 60%;
+            background: #4ECDC4;
+            border-radius: 0 0 150px 150px;
+            transition: height 0.3s;
+        }
+
+        .gauge-needle {
+            position: absolute;
+            width: 4px;
+            height: 60px;
+            background: #FF6B6B;
+            bottom: 75px;
+            left: 72px;
+            transform-origin: bottom center;
+            transform: rotate(0deg);
+            transition: transform 0.3s;
+        }
+
+        .gauge-value {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        /* ========== HOME AUTOMATION ========== */
+        .house-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px;
+            background: #2C3E50;
+            border-radius: 40px;
+            border: 4px solid #FFD93D;
+        }
+
+        .room {
+            background: #34495E;
+            padding: 20px;
+            border-radius: 30px;
+            text-align: center;
+            color: white;
+            border: 3px solid #FFD93D;
+        }
+
+        .room-light {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #95A5A6;
+            margin: 10px auto;
+            transition: all 0.3s;
+        }
+
+        .room-light.on {
+            background: #FFD93D;
+            box-shadow: 0 0 20px #FFD93D;
+        }
+
+        .temp-display {
+            font-size: 1.5rem;
+            color: #FFD93D;
+        }
+
+        /* ========== CODE SECTION ========== */
+        .code-section {
+            background: #2C3E50;
+            border-radius: 30px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .code-title {
+            color: #FFD93D;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .python-code {
+            background: #1E2B3A;
+            padding: 20px;
+            border-radius: 20px;
+            color: #A8E6CF;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        .python-code .comment { color: #6A9955; }
+        .python-code .keyword { color: #569CD6; font-weight: bold; }
+        .python-code .string { color: #CE9178; }
+        .python-code .function { color: #DCDCAA; }
+        .python-code .number { color: #B5CEA8; }
+        .python-code .module { color: #4ECDC4; }
+
+        /* ========== TRY IT YOURSELF ========== */
+        .tryit-box {
+            background: #4ECDC4;
+            border-radius: 30px;
+            padding: 25px;
+            margin: 20px 0;
+            color: white;
+        }
+
+        .tryit-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .tryit-input {
+            flex: 1;
+            min-width: 100px;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 30px;
+            border: 3px solid white;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .tryit-input:focus {
+            border-color: #27AE60;
+        }
+
+        .tryit-result {
+            background: white;
+            color: #2C3E50;
+            padding: 20px;
+            border-radius: 30px;
+            margin-top: 20px;
+            font-weight: bold;
+            line-height: 1.8;
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #27AE60;
+            color: white;
+            border: 3px solid white;
+            box-shadow: 0 5px 0 #1E8449;
+        }
+
+        .btn:hover { transform: translateY(-2px); }
+        .btn:active { transform: translateY(3px); box-shadow: none; }
+
+        .btn-secondary {
+            background: #3498db;
+        }
+
+        .btn-warning {
+            background: #FF6B6B;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        /* ========== MESSAGE ========== */
+        .message-box {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 8px 0 #2C3E50;
+            border: 4px solid #27AE60;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+            max-width: 350px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: linear-gradient(135deg, #2C3E50 0%, #27AE60 100%);
+            color: white;
+            text-align: center;
+            padding: 50px;
+            margin-top: 80px;
+            border-top: 8px solid #FFD93D;
+        }
+
+        .footer a {
+            color: #FFD93D;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            background: rgba(255,255,255,0.1);
+            display: inline-block;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+
+        .footer a:hover {
+            background: #FFD93D;
+            color: #2C3E50;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .house-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== MAIN NAVIGATION ========== -->
+   <div class="nav-bar">
+    <div class="nav-links">
+        <a href="index.html" class="home-link">🏠 Home</a>
+        <div class="nav-menu">
+            <a href="python-main.html" class="nav-menu-item python">🐍 Python Basics (6-8)</a>
+            <a href="python-adv1.html" class="nav-menu-item python-adv1">🚀 Python Adv 1 (9-10)</a>
+            <a href="python-adv2.html" class="nav-menu-item python-adv2">💫 Python Adv 2 (11-12)</a>
+            <a href="dsa-fundamentals.html" class="nav-menu-item dsa">🏗️ DSA (6-12)</a>
+            <a href="oop-basics.html" class="nav-menu-item oop">🏛️ OOP Basics (9-10)</a>
+            <a href="oop-advanced.html" class="nav-menu-item oop-adv">🚀 OOP Adv (11-12)</a>
+            <a href="memory-space.html" class="nav-menu-item memory">💾 Memory & Space</a>
+            <a href="programs.html" class="nav-menu-item programs">📝 Programs</a>
+            <a href="maths.html" class="nav-menu-item maths">🧮 Maths</a>
+            <a href="iot-robotics.html" class="nav-menu-item iot">🤖 IoT & Robotics</a>
+            <a href="careers.html" class="nav-menu-item careers">🎯 Careers</a>
+        </div>
+    </div>
+</div>
+
+    <!-- ========== PAGE HEADER ========== -->
+    <header class="page-header">
+        <h1>🤖 IoT & Robotics with Python</h1>
+        <p>✨ Build Smart Devices • Control Robots • Create the Future ✨</p>
+    </header>
+
+    <!-- ========== TOPIC TABS ========== -->
+    <div class="topic-tabs">
+        <button class="topic-tab active" onclick="showTopic('basics')">🔌 IoT Basics</button>
+        <button class="topic-tab" onclick="showTopic('sensors')">📡 Sensors & Actuators</button>
+        <button class="topic-tab" onclick="showTopic('robotics')">🤖 Robotics</button>
+        <button class="topic-tab" onclick="showTopic('home-auto')">🏠 Home Automation</button>
+        <button class="topic-tab" onclick="showTopic('communication')">📶 Communication</button>
+        <button class="topic-tab" onclick="showTopic('projects')">🚀 Projects</button>
+    </div>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="container">
+        
+        <!-- ========== IOT BASICS SECTION ========== -->
+        <div class="topic-section active" id="basics">
+            <h2 class="section-title">🔌 IoT Basics</h2>
+            <div class="cards-grid">
+                
+                <!-- What is IoT -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">🌐</div>
+                        <h3>What is IoT?</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 3rem;">📱</div>
+                                <div>Phone</div>
+                            </div>
+                            <div style="font-size: 2rem;">→</div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 3rem;">☁️</div>
+                                <div>Cloud</div>
+                            </div>
+                            <div style="font-size: 2rem;">→</div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 3rem;">💡</div>
+                                <div>Device</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="formula-box">
+                        <div class="big">IoT = Internet + Things</div>
+                        <div>Everyday objects connected to the internet!</div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Simple IoT Device Simulation</div>
+                        <div class="python-code">
+<span class="keyword">import</span> time
+<span class="keyword">import</span> random
+
+<span class="keyword">class</span> <span class="function">SmartDevice</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, name):
+        self.name = name
+        self.status = <span class="string">"OFF"</span>
+        self.data = []
+    
+    <span class="keyword">def</span> <span class="function">turn_on</span>(self):
+        self.status = <span class="string">"ON"</span>
+        <span class="function">print</span>(<span class="string">f"{self.name} is now ON"</span>)
+    
+    <span class="keyword">def</span> <span class="function">turn_off</span>(self):
+        self.status = <span class="string">"OFF"</span>
+        <span class="function">print</span>(<span class="string">f"{self.name} is now OFF"</span>)
+    
+    <span class="keyword">def</span> <span class="function">read_sensor</span>(self):
+        value = random.randint(<span class="number">20</span>, <span class="number">30</span>)
+        self.data.append(value)
+        <span class="keyword">return</span> value
+    
+    <span class="keyword">def</span> <span class="function">send_to_cloud</span>(self):
+        avg = <span class="function">sum</span>(self.data[-<span class="number">10</span>:]) / <span class="function">len</span>(self.data[-<span class="number">10</span>:])
+        <span class="function">print</span>(<span class="string">f"☁️ Sending to cloud: Average = {avg:.1f}"</span>)
+
+<span class="comment"># Simulate a smart thermostat</span>
+thermostat = SmartDevice(<span class="string">"Living Room Thermostat"</span>)
+thermostat.turn_on()
+<span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">5</span>):
+    temp = thermostat.read_sensor()
+    <span class="function">print</span>(<span class="string">f"Temperature: {temp}°C"</span>)
+    time.sleep(<span class="number">1</span>)
+thermostat.send_to_cloud()
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IoT Architecture -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">🏗️</div>
+                        <h3>IoT Architecture</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                            <div style="background: #4ECDC4; padding: 10px 20px; border-radius: 30px; color: white;">Application Layer</div>
+                            <div style="font-size: 1.5rem;">⬇️</div>
+                            <div style="background: #FF6B6B; padding: 10px 20px; border-radius: 30px; color: white;">Cloud/Server Layer</div>
+                            <div style="font-size: 1.5rem;">⬇️</div>
+                            <div style="background: #FFD93D; padding: 10px 20px; border-radius: 30px; color: #2C3E50;">Network Layer</div>
+                            <div style="font-size: 1.5rem;">⬇️</div>
+                            <div style="background: #3498db; padding: 10px 20px; border-radius: 30px; color: white;">Perception Layer (Sensors)</div>
+                        </div>
+                    </div>
+
+                    <div class="tips-box" style="background: #FFF3CD; border-radius: 25px; padding: 20px; margin: 20px 0; border-left: 8px solid #FFD93D;">
+                        <div class="tips-title" style="color: #856404;">💡 IoT Layers Explained</div>
+                        <div class="tip-item">✅ <strong>Perception:</strong> Sensors & devices that collect data</div>
+                        <div class="tip-item">✅ <strong>Network:</strong> WiFi, Bluetooth, LoRa - sends data</div>
+                        <div class="tip-item">✅ <strong>Cloud:</strong> Stores & processes data</div>
+                        <div class="tip-item">✅ <strong>Application:</strong> Apps that show data to users</div>
+                    </div>
+                </div>
+
+                <!-- GPIO Basics -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔌</div>
+                        <h3>GPIO Pins</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%;">
+                            <div style="background: #FF6B6B; padding: 15px; border-radius: 15px; color: white; text-align: center;">3.3V</div>
+                            <div style="background: #4ECDC4; padding: 15px; border-radius: 15px; color: white; text-align: center;">GPIO2</div>
+                            <div style="background: #4ECDC4; padding: 15px; border-radius: 15px; color: white; text-align: center;">GPIO3</div>
+                            <div style="background: #FFD93D; padding: 15px; border-radius: 15px; color: #2C3E50; text-align: center;">GND</div>
+                            <div style="background: #4ECDC4; padding: 15px; border-radius: 15px; color: white; text-align: center;">GPIO4</div>
+                            <div style="background: #FF6B6B; padding: 15px; border-radius: 15px; color: white; text-align: center;">5V</div>
+                            <div style="background: #4ECDC4; padding: 15px; border-radius: 15px; color: white; text-align: center;">GPIO5</div>
+                            <div style="background: #FFD93D; padding: 15px; border-radius: 15px; color: #2C3E50; text-align: center;">GND</div>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 GPIO Control (Raspberry Pi)</div>
+                        <div class="python-code">
+<span class="keyword">import</span> RPi.GPIO <span class="keyword">as</span> GPIO
+<span class="keyword">import</span> time
+
+<span class="comment"># Setup</span>
+LED_PIN = <span class="number">18</span>
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(LED_PIN, GPIO.OUT)
+
+<span class="comment"># Blink LED</span>
+<span class="keyword">try</span>:
+    <span class="keyword">while</span> <span class="keyword">True</span>:
+        GPIO.output(LED_PIN, GPIO.HIGH)  <span class="comment"># LED ON</span>
+        time.sleep(<span class="number">1</span>)
+        GPIO.output(LED_PIN, GPIO.LOW)   <span class="comment"># LED OFF</span>
+        time.sleep(<span class="number">1</span>)
+<span class="keyword">except</span> KeyboardInterrupt:
+    GPIO.cleanup()  <span class="comment"># Clean up pins</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SENSORS & ACTUATORS SECTION ========== -->
+        <div class="topic-section" id="sensors">
+            <h2 class="section-title">📡 Sensors & Actuators</h2>
+            <div class="cards-grid">
+                
+                <!-- Temperature Sensor -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">🌡️</div>
+                        <h3>Temperature Sensor</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div class="gauge" id="tempGauge">
+                            <div class="gauge-fill" id="tempFill" style="height: 60%;"></div>
+                            <div class="gauge-needle" id="tempNeedle" style="transform: rotate(30deg);"></div>
+                            <div class="gauge-value" id="tempValue">25°C</div>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn btn-secondary" onclick="updateTemperature()">Read Sensor</button>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 DHT11 Temperature Sensor</div>
+                        <div class="python-code">
+<span class="keyword">import</span> Adafruit_DHT
+
+<span class="comment"># DHT11 sensor on GPIO 4</span>
+sensor = Adafruit_DHT.DHT11
+pin = <span class="number">4</span>
+
+<span class="keyword">def</span> <span class="function">read_temperature</span>():
+    humidity, temperature = Adafruit_DHT.read_retry(sensor, pin)
+    <span class="keyword">if</span> humidity <span class="keyword">is</span> <span class="keyword">not</span> <span class="keyword">None</span> <span class="keyword">and</span> temperature <span class="keyword">is</span> <span class="keyword">not</span> <span class="keyword">None</span>:
+        <span class="function">print</span>(<span class="string">f'Temperature: {temperature}°C'</span>)
+        <span class="function">print</span>(<span class="string">f'Humidity: {humidity}%'</span>)
+        <span class="keyword">return</span> temperature, humidity
+    <span class="keyword">else</span>:
+        <span class="function">print</span>(<span class="string">'Failed to read sensor'</span>)
+        <span class="keyword">return</span> <span class="keyword">None</span>, <span class="keyword">None</span>
+
+<span class="comment"># Read every 2 seconds</span>
+<span class="keyword">while</span> <span class="keyword">True</span>:
+    read_temperature()
+    time.sleep(<span class="number">2</span>)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ultrasonic Sensor -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">📏</div>
+                        <h3>Ultrasonic Distance Sensor</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div style="position: relative; height: 100px; background: #2C3E50; border-radius: 20px; width: 100%;">
+                            <div style="position: absolute; left: 20px; top: 25px; font-size: 2rem;">📡</div>
+                            <div style="position: absolute; right: 20px; top: 25px; font-size: 2rem;">📦</div>
+                            <div class="sensor-bar" style="width: 80%; margin: 40px auto;">
+                                <div class="sensor-fill" id="distanceFill" style="width: 40%;"></div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 10px; font-weight: bold;" id="distanceValue">Distance: 40 cm</div>
+                        <button class="btn btn-secondary" onclick="updateDistance()">Measure Distance</button>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 HC-SR04 Ultrasonic Sensor</div>
+                        <div class="python-code">
+<span class="keyword">import</span> RPi.GPIO <span class="keyword">as</span> GPIO
+<span class="keyword">import</span> time
+
+TRIG = <span class="number">23</span>
+ECHO = <span class="number">24</span>
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(TRIG, GPIO.OUT)
+GPIO.setup(ECHO, GPIO.IN)
+
+<span class="keyword">def</span> <span class="function">measure_distance</span>():
+    <span class="comment"># Send trigger pulse</span>
+    GPIO.output(TRIG, <span class="keyword">False</span>)
+    time.sleep(<span class="number">0.5</span>)
+    GPIO.output(TRIG, <span class="keyword">True</span>)
+    time.sleep(<span class="number">0.00001</span>)
+    GPIO.output(TRIG, <span class="keyword">False</span>)
+
+    <span class="comment"># Measure echo time</span>
+    <span class="keyword">while</span> GPIO.input(ECHO) == <span class="number">0</span>:
+        pulse_start = time.time()
+    
+    <span class="keyword">while</span> GPIO.input(ECHO) == <span class="number">1</span>:
+        pulse_end = time.time()
+    
+    pulse_duration = pulse_end - pulse_start
+    distance = pulse_duration * <span class="number">17150</span>  <span class="comment"># Speed of sound calculation</span>
+    distance = <span class="function">round</span>(distance, <span class="number">2</span>)
+    
+    <span class="keyword">return</span> distance
+
+<span class="keyword">while</span> <span class="keyword">True</span>:
+    dist = measure_distance()
+    <span class="function">print</span>(<span class="string">f"Distance: {dist} cm"</span>)
+    time.sleep(<span class="number">1</span>)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Servo Motor -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔄</div>
+                        <h3>Servo Motor</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div style="position: relative; width: 150px; height: 150px; margin: 20px auto;">
+                            <div style="width: 100px; height: 100px; border: 4px solid #2C3E50; border-radius: 50%; margin: 25px auto; position: relative;">
+                                <div id="servoArm" style="width: 60px; height: 8px; background: #FF6B6B; position: absolute; top: 46px; left: 50px; transform-origin: left center; transform: rotate(0deg); border-radius: 4px;"></div>
+                            </div>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn btn-secondary" onclick="moveServo(0)">0°</button>
+                            <button class="btn btn-secondary" onclick="moveServo(90)">90°</button>
+                            <button class="btn btn-secondary" onclick="moveServo(180)">180°</button>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Servo Control</div>
+                        <div class="python-code">
+<span class="keyword">import</span> RPi.GPIO <span class="keyword">as</span> GPIO
+<span class="keyword">import</span> time
+
+SERVO_PIN = <span class="number">18</span>
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(SERVO_PIN, GPIO.OUT)
+
+pwm = GPIO.PWM(SERVO_PIN, <span class="number">50</span>)  <span class="comment"># 50 Hz frequency</span>
+pwm.start(<span class="number">0</span>)
+
+<span class="keyword">def</span> <span class="function">set_angle</span>(angle):
+    duty = angle / <span class="number">18</span> + <span class="number">2</span>
+    GPIO.output(SERVO_PIN, <span class="keyword">True</span>)
+    pwm.ChangeDutyCycle(duty)
+    time.sleep(<span class="number">1</span>)
+    GPIO.output(SERVO_PIN, <span class="keyword">False</span>)
+    pwm.ChangeDutyCycle(<span class="number">0</span>)
+
+<span class="comment"># Move servo through angles</span>
+set_angle(<span class="number">0</span>)
+time.sleep(<span class="number">1</span>)
+set_angle(<span class="number">90</span>)
+time.sleep(<span class="number">1</span>)
+set_angle(<span class="number">180</span>)
+
+pwm.stop()
+GPIO.cleanup()
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== ROBOTICS SECTION ========== -->
+        <div class="topic-section" id="robotics">
+            <h2 class="section-title">🤖 Robotics</h2>
+            <div class="cards-grid">
+                
+                <!-- Robot Simulation -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">🤖</div>
+                        <h3>Robot Simulator</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div class="robot-container" id="robotWorld">
+                            <div class="robot" id="robot" style="top: 125px; left: 125px;"></div>
+                            <div class="obstacle" style="top: 50px; left: 200px;"></div>
+                            <div class="obstacle" style="top: 200px; left: 80px;"></div>
+                            <div class="target" style="top: 50px; left: 50px;"></div>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn btn-secondary" onclick="moveRobot('up')">⬆️ Up</button>
+                            <button class="btn btn-secondary" onclick="moveRobot('down')">⬇️ Down</button>
+                            <button class="btn btn-secondary" onclick="moveRobot('left')">⬅️ Left</button>
+                            <button class="btn btn-secondary" onclick="moveRobot('right')">➡️ Right</button>
+                            <button class="btn btn-warning" onclick="resetRobot()">🔄 Reset</button>
+                        </div>
+                        <div id="robotStatus" style="margin-top: 10px; font-weight: bold;">Use arrows to move robot</div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Robot Control Code</div>
+                        <div class="python-code">
+<span class="keyword">class</span> <span class="function">SimpleRobot</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self):
+        self.x = <span class="number">0</span>
+        self.y = <span class="number">0</span>
+        self.speed = <span class="number">1</span>
+    
+    <span class="keyword">def</span> <span class="function">move_forward</span>(self):
+        self.y += self.speed
+        <span class="function">print</span>(<span class="string">f"Robot at ({self.x}, {self.y})"</span>)
+    
+    <span class="keyword">def</span> <span class="function">move_backward</span>(self):
+        self.y -= self.speed
+    
+    <span class="keyword">def</span> <span class="function">turn_left</span>(self):
+        self.x -= self.speed
+    
+    <span class="keyword">def</span> <span class="function">turn_right</span>(self):
+        self.x += self.speed
+    
+    <span class="keyword">def</span> <span class="function">detect_obstacle</span>(self, obstacles):
+        <span class="keyword">for</span> ox, oy <span class="keyword">in</span> obstacles:
+            <span class="keyword">if</span> <span class="function">abs</span>(self.x - ox) < <span class="number">2</span> <span class="keyword">and</span> <span class="function">abs</span>(self.y - oy) < <span class="number">2</span>:
+                <span class="keyword">return</span> <span class="keyword">True</span>
+        <span class="keyword">return</span> <span class="keyword">False</span>
+
+<span class="comment"># Autonomous navigation example</span>
+robot = SimpleRobot()
+obstacles = [(<span class="number">5</span>, <span class="number">5</span>), (<span class="number">10</span>, <span class="number">10</span>)]
+
+<span class="keyword">while</span> robot.x < <span class="number">20</span> <span class="keyword">and</span> robot.y < <span class="number">20</span>:
+    <span class="keyword">if</span> robot.detect_obstacle(obstacles):
+        <span class="function">print</span>(<span class="string">"Obstacle detected! Turning..."</span>)
+        robot.turn_right()
+    <span class="keyword">else</span>:
+        robot.move_forward()
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Line Following Robot -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">➖</div>
+                        <h3>Line Following Robot</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div style="position: relative; width: 100%; height: 150px; background: #2C3E50; border-radius: 20px;">
+                            <div style="position: absolute; top: 50%; left: 0; width: 100%; height: 10px; background: #FFD93D;"></div>
+                            <div class="robot" style="top: 45px; left: 120px; width: 40px; height: 40px;"></div>
+                        </div>
+                        <div id="lineStatus" style="margin-top: 10px;">Following line...</div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Line Following Logic</div>
+                        <div class="python-code">
+<span class="keyword">class</span> <span class="function">LineFollower</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self):
+        self.left_sensor = <span class="number">0</span>
+        self.right_sensor = <span class="number">0</span>
+        self.speed = <span class="number">50</span>
+    
+    <span class="keyword">def</span> <span class="function">read_sensors</span>(self):
+        <span class="comment"># Simulate sensor readings</span>
+        <span class="keyword">return</span> self.left_sensor, self.right_sensor
+    
+    <span class="keyword">def</span> <span class="function">follow_line</span>(self):
+        left, right = self.read_sensors()
+        
+        <span class="keyword">if</span> left == <span class="number">1</span> <span class="keyword">and</span> right == <span class="number">1</span>:
+            <span class="comment"># Both sensors on line - go straight</span>
+            self.move_forward(self.speed, self.speed)
+        <span class="keyword">elif</span> left == <span class="number">1</span> <span class="keyword">and</span> right == <span class="number">0</span>:
+            <span class="comment"># Left on line, right off - turn left</span>
+            self.move_forward(self.speed * <span class="number">0.5</span>, self.speed)
+        <span class="keyword">elif</span> left == <span class="number">0</span> <span class="keyword">and</span> right == <span class="number">1</span>:
+            <span class="comment"># Right on line, left off - turn right</span>
+            self.move_forward(self.speed, self.speed * <span class="number">0.5</span>)
+        <span class="keyword">else</span>:
+            <span class="comment"># Lost the line - stop</span>
+            self.stop()
+    
+    <span class="keyword">def</span> <span class="function">move_forward</span>(self, left_speed, right_speed):
+        <span class="function">print</span>(<span class="string">f"Moving: L={left_speed}, R={right_speed}"</span>)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Obstacle Avoidance -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">🚧</div>
+                        <h3>Obstacle Avoidance</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div style="display: flex; gap: 20px; justify-content: center;">
+                            <div style="background: #4ECDC4; padding: 10px; border-radius: 20px;">Front: <span id="frontSensor">50cm</span></div>
+                            <div style="background: #FF6B6B; padding: 10px; border-radius: 20px;">Left: <span id="leftSensor">30cm</span></div>
+                            <div style="background: #FFD93D; padding: 10px; border-radius: 20px;">Right: <span id="rightSensor">40cm</span></div>
+                        </div>
+                        <button class="btn btn-secondary" onclick="avoidObstacle()" style="margin-top: 20px;">Run Avoidance</button>
+                        <div id="avoidStatus" style="margin-top: 10px;">Click to simulate</div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Obstacle Avoidance Algorithm</div>
+                        <div class="python-code">
+<span class="keyword">class</span> <span class="function">ObstacleAvoidingRobot</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self):
+        self.sensors = {
+            <span class="string">'front'</span>: <span class="number">0</span>,
+            <span class="string">'left'</span>: <span class="number">0</span>,
+            <span class="string">'right'</span>: <span class="number">0</span>
+        }
+        self.THRESHOLD = <span class="number">20</span>  <span class="comment"># cm</span>
+    
+    <span class="keyword">def</span> <span class="function">read_sensors</span>(self):
+        <span class="comment"># In real robot, read from ultrasonic sensors</span>
+        <span class="keyword">pass</span>
+    
+    <span class="keyword">def</span> <span class="function">decide_action</span>(self):
+        self.read_sensors()
+        
+        <span class="keyword">if</span> self.sensors[<span class="string">'front'</span>] > self.THRESHOLD:
+            <span class="comment"># Path is clear - go forward</span>
+            <span class="keyword">return</span> <span class="string">"FORWARD"</span>
+        <span class="keyword">else</span>:
+            <span class="comment"># Obstacle ahead - check sides</span>
+            <span class="keyword">if</span> self.sensors[<span class="string">'left'</span>] > self.sensors[<span class="string">'right'</span>]:
+                <span class="keyword">return</span> <span class="string">"TURN_LEFT"</span>
+            <span class="keyword">else</span>:
+                <span class="keyword">return</span> <span class="string">"TURN_RIGHT"</span>
+    
+    <span class="keyword">def</span> <span class="function">navigate</span>(self):
+        action = self.decide_action()
+        <span class="keyword">if</span> action == <span class="string">"FORWARD"</span>:
+            self.move_forward()
+        <span class="keyword">elif</span> action == <span class="string">"TURN_LEFT"</span>:
+            self.turn_left()
+        <span class="keyword">else</span>:
+            self.turn_right()
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== HOME AUTOMATION SECTION ========== -->
+        <div class="topic-section" id="home-auto">
+            <h2 class="section-title">🏠 Home Automation</h2>
+            <div class="cards-grid">
+                
+                <!-- Smart Lighting -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">💡</div>
+                        <h3>Smart Lighting</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div class="house-grid">
+                            <div class="room">
+                                <div>Living Room</div>
+                                <div class="room-light" id="light1"></div>
+                                <button class="btn btn-secondary" onclick="toggleLight(1)">Toggle</button>
+                            </div>
+                            <div class="room">
+                                <div>Bedroom</div>
+                                <div class="room-light" id="light2"></div>
+                                <button class="btn btn-secondary" onclick="toggleLight(2)">Toggle</button>
+                            </div>
+                            <div class="room">
+                                <div>Kitchen</div>
+                                <div class="room-light" id="light3"></div>
+                                <button class="btn btn-secondary" onclick="toggleLight(3)">Toggle</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Smart Light Control</div>
+                        <div class="python-code">
+<span class="keyword">import</span> paho.mqtt.client <span class="keyword">as</span> mqtt
+<span class="keyword">import</span> json
+
+<span class="keyword">class</span> <span class="function">SmartLight</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, room, pin):
+        self.room = room
+        self.pin = pin
+        self.state = <span class="keyword">False</span>
+        self.brightness = <span class="number">100</span>
+        
+        <span class="comment"># Setup MQTT for IoT control</span>
+        self.client = mqtt.Client()
+        self.client.connect(<span class="string">"localhost"</span>, <span class="number">1883</span>, <span class="number">60</span>)
+        
+    <span class="keyword">def</span> <span class="function">toggle</span>(self):
+        self.state = <span class="keyword">not</span> self.state
+        self.update_light()
+        self.publish_state()
+    
+    <span class="keyword">def</span> <span class="function">set_brightness</span>(self, value):
+        self.brightness = value
+        self.update_light()
+    
+    <span class="keyword">def</span> <span class="function">update_light</span>(self):
+        <span class="comment"># In real hardware, control GPIO here</span>
+        status = <span class="string">"ON"</span> <span class="keyword">if</span> self.state <span class="keyword">else</span> <span class="string">"OFF"</span>
+        <span class="function">print</span>(<span class="string">f"{self.room} light is {status}"</span>)
+    
+    <span class="keyword">def</span> <span class="function">publish_state</span>(self):
+        payload = {
+            <span class="string">"room"</span>: self.room,
+            <span class="string">"state"</span>: self.state,
+            <span class="string">"brightness"</span>: self.brightness
+        }
+        self.client.publish(<span class="string">"home/lights"</span>, json.dumps(payload))
+
+<span class="comment"># Control via voice command</span>
+<span class="keyword">def</span> <span class="function">voice_command</span>(command):
+    <span class="keyword">if</span> <span class="string">"turn on"</span> <span class="keyword">in</span> command:
+        light.toggle()
+    <span class="keyword">elif</span> <span class="string">"brightness"</span> <span class="keyword">in</span> command:
+        <span class="comment"># Extract brightness level</span>
+        <span class="keyword">pass</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smart Thermostat -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">🌡️</div>
+                        <h3>Smart Thermostat</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div style="background: #2C3E50; padding: 20px; border-radius: 30px; color: white;">
+                            <div style="font-size: 3rem; text-align: center;">🌡️</div>
+                            <div style="display: flex; justify-content: space-between; margin: 20px 0;">
+                                <span>Current: <span id="currentTemp">22°C</span></span>
+                                <span>Target: <span id="targetTemp">24°C</span></span>
+                            </div>
+                            <div class="button-group">
+                                <button class="btn btn-secondary" onclick="adjustTarget(-1)">-1°</button>
+                                <button class="btn btn-secondary" onclick="adjustTarget(1)">+1°</button>
+                            </div>
+                            <div id="thermostatStatus" style="margin-top: 10px;">Heating OFF</div>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Smart Thermostat Logic</div>
+                        <div class="python-code">
+<span class="keyword">class</span> <span class="function">SmartThermostat</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self):
+        self.current_temp = <span class="number">22</span>
+        self.target_temp = <span class="number">24</span>
+        self.hysteresis = <span class="number">1</span>
+        self.heating = <span class="keyword">False</span>
+    
+    <span class="keyword">def</span> <span class="function">read_temperature</span>(self):
+        <span class="comment"># Read from temperature sensor</span>
+        <span class="comment"># In simulation, we'll gradually change</span>
+        <span class="keyword">if</span> self.heating:
+            self.current_temp += <span class="number">0.1</span>
+        <span class="keyword">else</span>:
+            self.current_temp -= <span class="number">0.05</span>
+        <span class="keyword">return</span> self.current_temp
+    
+    <span class="keyword">def</span> <span class="function">control</span>(self):
+        self.read_temperature()
+        
+        <span class="keyword">if</span> self.current_temp < self.target_temp - self.hysteresis:
+            <span class="keyword">if</span> <span class="keyword">not</span> self.heating:
+                self.turn_on_heating()
+        <span class="keyword">elif</span> self.current_temp > self.target_temp + self.hysteresis:
+            <span class="keyword">if</span> self.heating:
+                self.turn_off_heating()
+    
+    <span class="keyword">def</span> <span class="function">turn_on_heating</span>(self):
+        self.heating = <span class="keyword">True</span>
+        <span class="function">print</span>(<span class="string">"🔥 Heating ON"</span>)
+        <span class="comment"># Control relay connected to heater</span>
+    
+    <span class="keyword">def</span> <span class="function">turn_off_heating</span>(self):
+        self.heating = <span class="keyword">False</span>
+        <span class="function">print</span>(<span class="string">"❄️ Heating OFF"</span>)
+    
+    <span class="keyword">def</span> <span class="function">run</span>(self):
+        <span class="keyword">while</span> <span class="keyword">True</span>:
+            self.control()
+            time.sleep(<span class="number">60</span>)  <span class="comment"># Check every minute</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security System -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔒</div>
+                        <h3>Smart Security</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div style="background: #2C3E50; padding: 20px; border-radius: 30px;">
+                            <div style="display: flex; justify-content: space-around; margin-bottom: 20px;">
+                                <div>🚪 Door: <span id="doorStatus">Closed</span></div>
+                                <div>📹 Camera: <span id="cameraStatus">Standby</span></div>
+                            </div>
+                            <div class="button-press" onclick="simulateMotion()"></div>
+                            <div style="text-align: center; margin-top: 10px;">Click button to simulate motion</div>
+                            <div id="securityAlert" style="background: #FF6B6B; color: white; padding: 10px; border-radius: 20px; margin-top: 10px; display: none;">🚨 MOTION DETECTED!</div>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Security System Code</div>
+                        <div class="python-code">
+<span class="keyword">import</span> RPi.GPIO <span class="keyword">as</span> GPIO
+<span class="keyword">import</span> time
+<span class="keyword">import</span> smtplib
+<span class="keyword">from</span> twilio.rest <span class="keyword">import</span> Client
+
+<span class="keyword">class</span> <span class="function">SecuritySystem</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self):
+        self.motion_pin = <span class="number">17</span>
+        self.door_pin = <span class="number">18</span>
+        self.alarm_pin = <span class="number">27</span>
+        self.armed = <span class="keyword">False</span>
+        
+        GPIO.setmode(GPIO.BCM)
+        GPIO.setup(self.motion_pin, GPIO.IN)
+        GPIO.setup(self.door_pin, GPIO.IN)
+        GPIO.setup(self.alarm_pin, GPIO.OUT)
+    
+    <span class="keyword">def</span> <span class="function">arm_system</span>(self):
+        self.armed = <span class="keyword">True</span>
+        <span class="function">print</span>(<span class="string">"🔒 System Armed"</span>)
+    
+    <span class="keyword">def</span> <span class="function">disarm_system</span>(self):
+        self.armed = <span class="keyword">False</span>
+        <span class="function">print</span>(<span class="string">"🔓 System Disarmed"</span>)
+    
+    <span class="keyword">def</span> <span class="function">check_sensors</span>(self):
+        <span class="keyword">if</span> <span class="keyword">not</span> self.armed:
+            <span class="keyword">return</span>
+        
+        motion = GPIO.input(self.motion_pin)
+        door = GPIO.input(self.door_pin)
+        
+        <span class="keyword">if</span> motion <span class="keyword">or</span> door:
+            self.trigger_alarm()
+    
+    <span class="keyword">def</span> <span class="function">trigger_alarm</span>(self):
+        GPIO.output(self.alarm_pin, GPIO.HIGH)
+        self.send_alert()
+        <span class="function">print</span>(<span class="string">"🚨 INTRUDER ALERT!"</span>)
+    
+    <span class="keyword">def</span> <span class="function">send_alert</span>(self):
+        <span class="comment"># Send SMS via Twilio</span>
+        client = Client(<span class="string">"ACCOUNT_SID"</span>, <span class="string">"AUTH_TOKEN"</span>)
+        client.messages.create(
+            body=<span class="string">"🚨 Motion detected at home!"</span>,
+            from_=<span class="string">"+1234567890"</span>,
+            to=<span class="string">"+0987654321"</span>
+        )
+    
+    <span class="keyword">def</span> <span class="function">run</span>(self):
+        <span class="keyword">while</span> <span class="keyword">True</span>:
+            self.check_sensors()
+            time.sleep(<span class="number">0.5</span>)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== COMMUNICATION SECTION ========== -->
+        <div class="topic-section" id="communication">
+            <h2 class="section-title">📶 Communication Protocols</h2>
+            <div class="cards-grid">
+                
+                <!-- MQTT -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">📨</div>
+                        <h3>MQTT Protocol</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div style="display: flex; justify-content: center; gap: 30px; align-items: center;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 2rem;">📱</div>
+                                <div>Publisher</div>
+                            </div>
+                            <div style="font-size: 2rem;">→</div>
+                            <div style="background: #FFD93D; padding: 20px; border-radius: 30px;">
+                                <div style="font-weight: bold;">MQTT Broker</div>
+                            </div>
+                            <div style="font-size: 2rem;">→</div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 2rem;">💡</div>
+                                <div>Subscriber</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 MQTT Communication</div>
+                        <div class="python-code">
+<span class="keyword">import</span> paho.mqtt.client <span class="keyword">as</span> mqtt
+<span class="keyword">import</span> json
+<span class="keyword">import</span> time
+
+<span class="comment"># MQTT Broker settings</span>
+BROKER = <span class="string">"broker.emqx.io"</span>
+PORT = <span class="number">1883</span>
+TOPIC = <span class="string">"home/temperature"</span>
+
+<span class="comment"># Callback when connected</span>
+<span class="keyword">def</span> <span class="function">on_connect</span>(client, userdata, flags, rc):
+    <span class="function">print</span>(<span class="string">f"Connected with result code {rc}"</span>)
+    client.subscribe(TOPIC)
+
+<span class="comment"># Callback when message received</span>
+<span class="keyword">def</span> <span class="function">on_message</span>(client, userdata, msg):
+    data = json.loads(msg.payload)
+    <span class="function">print</span>(<span class="string">f"Received: {data}"</span>)
+    <span class="keyword">if</span> data[<span class="string">'temperature'</span>] > <span class="number">30</span>:
+        <span class="function">print</span>(<span class="string">"⚠️ High temperature alert!"</span>)
+
+<span class="comment"># Publisher (sensor)</span>
+<span class="keyword">def</span> <span class="function">publisher</span>():
+    client = mqtt.Client()
+    client.connect(BROKER, PORT, <span class="number">60</span>)
+    
+    <span class="keyword">while</span> <span class="keyword">True</span>:
+        data = {
+            <span class="string">"sensor"</span>: <span class="string">"dht11"</span>,
+            <span class="string">"temperature"</span>: <span class="number">25.5</span>,
+            <span class="string">"humidity"</span>: <span class="number">60</span>
+        }
+        client.publish(TOPIC, json.dumps(data))
+        time.sleep(<span class="number">5</span>)
+
+<span class="comment"># Subscriber (controller)</span>
+<span class="keyword">def</span> <span class="function">subscriber</span>():
+    client = mqtt.Client()
+    client.on_connect = on_connect
+    client.on_message = on_message
+    client.connect(BROKER, PORT, <span class="number">60</span>)
+    client.loop_forever()
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bluetooth -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">📱</div>
+                        <h3>Bluetooth Control</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div style="display: flex; justify-content: center; gap: 30px;">
+                            <div style="background: #4ECDC4; padding: 20px; border-radius: 30px;">
+                                <div>📱 Phone</div>
+                                <div style="font-size: 0.8rem;">Controller</div>
+                            </div>
+                            <div style="font-size: 2rem;">🔷</div>
+                            <div style="background: #FF6B6B; padding: 20px; border-radius: 30px;">
+                                <div>🤖 Robot</div>
+                                <div style="font-size: 0.8rem;">Receiver</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Bluetooth Control (HC-05)</div>
+                        <div class="python-code">
+<span class="keyword">import</span> serial
+<span class="keyword">import</span> time
+
+<span class="comment"># Setup Bluetooth serial connection</span>
+bluetooth = serial.Serial(<span class="string">'/dev/rfcomm0'</span>, <span class="number">9600</span>)
+time.sleep(<span class="number">2</span>)
+
+<span class="keyword">class</span> <span class="function">BluetoothRobot</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self):
+        self.commands = {
+            <span class="string">'F'</span>: self.move_forward,
+            <span class="string">'B'</span>: self.move_backward,
+            <span class="string">'L'</span>: self.turn_left,
+            <span class="string">'R'</span>: self.turn_right,
+            <span class="string">'S'</span>: self.stop
+        }
+    
+    <span class="keyword">def</span> <span class="function">process_command</span>(self, cmd):
+        <span class="keyword">if</span> cmd <span class="keyword">in</span> self.commands:
+            self.commands[cmd]()
+            <span class="keyword">return</span> <span class="keyword">True</span>
+        <span class="keyword">return</span> <span class="keyword">False</span>
+    
+    <span class="keyword">def</span> <span class="function">move_forward</span>(self):
+        <span class="function">print</span>(<span class="string">"🤖 Moving forward"</span>)
+        <span class="comment"># Control motors</span>
+    
+    <span class="keyword">def</span> <span class="function">move_backward</span>(self):
+        <span class="function">print</span>(<span class="string">"🤖 Moving backward"</span>)
+    
+    <span class="keyword">def</span> <span class="function">turn_left</span>(self):
+        <span class="function">print</span>(<span class="string">"🤖 Turning left"</span>)
+    
+    <span class="keyword">def</span> <span class="function">turn_right</span>(self):
+        <span class="function">print</span>(<span class="string">"🤖 Turning right"</span>)
+    
+    <span class="keyword">def</span> <span class="function">stop</span>(self):
+        <span class="function">print</span>(<span class="string">"🤖 Stopping"</span>)
+    
+    <span class="keyword">def</span> <span class="function">run</span>(self):
+        <span class="keyword">while</span> <span class="keyword">True</span>:
+            <span class="keyword">if</span> bluetooth.in_waiting > <span class="number">0</span>:
+                command = bluetooth.read().decode()
+                self.process_command(command)
+
+robot = BluetoothRobot()
+robot.run()
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WiFi -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">📶</div>
+                        <h3>WiFi Connection</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div style="background: #2C3E50; padding: 20px; border-radius: 30px;">
+                            <div style="color: white; text-align: center;">
+                                <div style="font-size: 2rem;">📶</div>
+                                <div>WiFi Signal Strength</div>
+                                <div class="sensor-bar" style="margin: 20px 0;">
+                                    <div class="sensor-fill" style="width: 80%;"></div>
+                                </div>
+                                <div>Connected to: MyHomeNetwork</div>
+                                <div>IP: 192.168.1.105</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 WiFi on ESP32/RPi</div>
+                        <div class="python-code">
+<span class="comment"># On Raspberry Pi</span>
+<span class="keyword">import</span> subprocess
+<span class="keyword">import</span> socket
+
+<span class="keyword">def</span> <span class="function">get_wifi_status</span>():
+    result = subprocess.run([<span class="string">'iwconfig'</span>], capture_output=<span class="keyword">True</span>, text=<span class="keyword">True</span>)
+    <span class="keyword">return</span> result.stdout
+
+<span class="keyword">def</span> <span class="function">get_ip_address</span>():
+    hostname = socket.gethostname()
+    ip = socket.gethostbyname(hostname)
+    <span class="keyword">return</span> ip
+
+<span class="comment"># On MicroPython (ESP8266/ESP32)</span>
+<span class="comment">"""
+import network
+import time
+
+wlan = network.WLAN(network.STA_IF)
+wlan.active(True)
+
+def connect_wifi(ssid, password):
+    if not wlan.isconnected():
+        print('Connecting to network...')
+        wlan.connect(ssid, password)
+        while not wlan.isconnected():
+            time.sleep(1)
+    print('Connected!')
+    print('IP:', wlan.ifconfig()[0])
+
+# Create web server
+import socket
+addr = socket.getaddrinfo('0.0.0.0', 80)[0][-1]
+s = socket.socket()
+s.bind(addr)
+s.listen(1)
+
+while True:
+    cl, addr = s.accept()
+    request = cl.recv(1024)
+    response = 'Hello from ESP32!'
+    cl.send('HTTP/1.0 200 OK\r\n')
+    cl.send('Content-Type: text/html\r\n\r\n')
+    cl.send(response)
+    cl.close()
+"""</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== PROJECTS SECTION ========== -->
+        <div class="topic-section" id="projects">
+            <h2 class="section-title">🚀 IoT & Robotics Projects</h2>
+            <div class="cards-grid">
+                
+                <!-- Project 1: Smart Plant Monitor -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">🌱</div>
+                        <h3>Smart Plant Monitor</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div style="display: flex; gap: 20px; justify-content: center;">
+                            <div style="font-size: 3rem;">🌱</div>
+                            <div>
+                                <div>Soil Moisture: <span id="moisture">45%</span></div>
+                                <div class="sensor-bar"><div class="sensor-fill" id="moistureBar" style="width: 45%;"></div></div>
+                                <div>Light Level: <span id="light">80%</span></div>
+                                <div class="sensor-bar"><div class="sensor-fill" id="lightBar" style="width: 80%;"></div></div>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" onclick="waterPlant()" style="margin-top: 20px;">💧 Water Plant</button>
+                        <div id="plantStatus" style="margin-top: 10px;">Plant is healthy!</div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Complete Project Code</div>
+                        <div class="python-code">
+<span class="comment"># Smart Plant Monitor</span>
+<span class="comment"># Hardware: Arduino/RPi, Soil Moisture Sensor, Light Sensor, Water Pump</span>
+
+<span class="keyword">import</span> time
+<span class="keyword">import</span> RPi.GPIO <span class="keyword">as</span> GPIO
+<span class="keyword">import</span> Adafruit_DHT
+<span class="keyword">import</span> requests
+
+<span class="keyword">class</span> <span class="function">PlantMonitor</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self):
+        <span class="comment"># Pin setup</span>
+        self.MOISTURE_PIN = <span class="number">21</span>
+        self.LIGHT_PIN = <span class="number">20</span>
+        self.PUMP_PIN = <span class="number">18</span>
+        self.TEMP_PIN = <span class="number">4</span>
+        
+        GPIO.setmode(GPIO.BCM)
+        GPIO.setup(self.PUMP_PIN, GPIO.OUT)
+        
+        <span class="comment"># Thresholds</span>
+        self.MOISTURE_THRESHOLD = <span class="number">30</span>
+        self.TEMP_MAX = <span class="number">35</span>
+        self.LIGHT_MIN = <span class="number">20</span>
+        
+        <span class="comment"># Cloud API endpoint</span>
+        self.API_URL = <span class="string">"https://api.thingspeak.com/update"</span>
+        self.API_KEY = <span class="string">"YOUR_API_KEY"</span>
+    
+    <span class="keyword">def</span> <span class="function">read_moisture</span>(self):
+        <span class="comment"># Read analog value from sensor</span>
+        <span class="comment"># Convert to percentage</span>
+        value = GPIO.input(self.MOISTURE_PIN)  <span class="comment"># Simplified</span>
+        <span class="keyword">return</span> value
+    
+    <span class="keyword">def</span> <span class="function">read_light</span>(self):
+        <span class="comment"># Read light level</span>
+        <span class="keyword">return</span> GPIO.input(self.LIGHT_PIN)
+    
+    <span class="keyword">def</span> <span class="function">read_temperature</span>(self):
+        humidity, temp = Adafruit_DHT.read_retry(Adafruit_DHT.DHT11, self.TEMP_PIN)
+        <span class="keyword">return</span> temp
+    
+    <span class="keyword">def</span> <span class="function">water_plant</span>(self):
+        <span class="function">print</span>(<span class="string">"💧 Watering plant..."</span>)
+        GPIO.output(self.PUMP_PIN, GPIO.HIGH)
+        time.sleep(<span class="number">5</span>)  <span class="comment"># Run pump for 5 seconds</span>
+        GPIO.output(self.PUMP_PIN, GPIO.LOW)
+        <span class="function">print</span>(<span class="string">"✅ Watering complete"</span>)
+    
+    <span class="keyword">def</span> <span class="function">check_conditions</span>(self):
+        moisture = self.read_moisture()
+        light = self.read_light()
+        temp = self.read_temperature()
+        
+        <span class="comment"># Send data to cloud</span>
+        payload = {
+            <span class="string">'api_key'</span>: self.API_KEY,
+            <span class="string">'field1'</span>: moisture,
+            <span class="string">'field2'</span>: light,
+            <span class="string">'field3'</span>: temp
+        }
+        requests.get(self.API_URL, params=payload)
+        
+        <span class="comment"># Take action if needed</span>
+        <span class="keyword">if</span> moisture < self.MOISTURE_THRESHOLD:
+            self.water_plant()
+        
+        <span class="keyword">if</span> temp > self.TEMP_MAX:
+            <span class="function">print</span>(<span class="string">"⚠️ Temperature too high!"</span>)
+        
+        <span class="keyword">if</span> light < self.LIGHT_MIN:
+            <span class="function">print</span>(<span class="string">"⚠️ Not enough light!"</span>)
+    
+    <span class="keyword">def</span> <span class="function">run</span>(self):
+        <span class="function">print</span>(<span class="string">"🌱 Plant Monitor Started"</span>)
+        <span class="keyword">while</span> <span class="keyword">True</span>:
+            self.check_conditions()
+            time.sleep(<span class="number">3600</span>)  <span class="comment"># Check every hour</span>
+
+<span class="keyword">if</span> __name__ == <span class="string">"__main__"</span>:
+    monitor = PlantMonitor()
+    monitor.run()
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: WiFi Controlled Car -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">🚗</div>
+                        <h3>WiFi Controlled Car</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div style="display: flex; gap: 30px; justify-content: center;">
+                            <div style="font-size: 4rem;">🚗</div>
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                                <button class="btn btn-secondary" onclick="simulateCar('F')">⬆️</button>
+                                <button class="btn btn-secondary" onclick="simulateCar('L')">⬅️</button>
+                                <button class="btn btn-secondary" onclick="simulateCar('R')">➡️</button>
+                                <button class="btn btn-secondary" onclick="simulateCar('B')">⬇️</button>
+                                <button class="btn btn-warning" onclick="simulateCar('S')">⏹️</button>
+                            </div>
+                        </div>
+                        <div id="carStatus" style="margin-top: 20px;">Ready to drive!</div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 WiFi Car Code (ESP32)</div>
+                        <div class="python-code">
+<span class="comment">"""
+# MicroPython code for ESP32 WiFi Car
+
+import network
+import socket
+import machine
+import time
+
+# Motor pins
+IN1 = machine.Pin(13, machine.Pin.OUT)
+IN2 = machine.Pin(12, machine.Pin.OUT)
+IN3 = machine.Pin(14, machine.Pin.OUT)
+IN4 = machine.Pin(27, machine.Pin.OUT)
+
+# Setup WiFi
+wlan = network.WLAN(network.STA_IF)
+wlan.active(True)
+wlan.connect('SSID', 'PASSWORD')
+while not wlan.isconnected():
+    time.sleep(1)
+print('Connected to WiFi')
+
+# Motor control functions
+def forward():
+    IN1.value(1)
+    IN2.value(0)
+    IN3.value(1)
+    IN4.value(0)
+
+def backward():
+    IN1.value(0)
+    IN2.value(1)
+    IN3.value(0)
+    IN4.value(1)
+
+def left():
+    IN1.value(0)
+    IN2.value(1)
+    IN3.value(1)
+    IN4.value(0)
+
+def right():
+    IN1.value(1)
+    IN2.value(0)
+    IN3.value(0)
+    IN4.value(1)
+
+def stop():
+    IN1.value(0)
+    IN2.value(0)
+    IN3.value(0)
+    IN4.value(0)
+
+# Web server
+addr = socket.getaddrinfo('0.0.0.0', 80)[0][-1]
+s = socket.socket()
+s.bind(addr)
+s.listen(1)
+print('Server running on', wlan.ifconfig()[0])
+
+while True:
+    cl, addr = s.accept()
+    request = cl.recv(1024).decode()
+    
+    if '/forward' in request:
+        forward()
+    elif '/backward' in request:
+        backward()
+    elif '/left' in request:
+        left()
+    elif '/right' in request:
+        right()
+    elif '/stop' in request:
+        stop()
+    
+    response = 'OK'
+    cl.send('HTTP/1.0 200 OK\r\n')
+    cl.send('Content-Type: text/plain\r\n\r\n')
+    cl.send(response)
+    cl.close()
+"""</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Weather Station -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">⛅</div>
+                        <h3>IoT Weather Station</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                            <div>🌡️ Temp: <span id="weatherTemp">22°C</span></div>
+                            <div>💧 Humidity: <span id="weatherHumidity">60%</span></div>
+                            <div>📊 Pressure: <span id="weatherPressure">1013 hPa</span></div>
+                            <div>🌬️ Wind: <span id="weatherWind">5 km/h</span></div>
+                        </div>
+                        <button class="btn btn-secondary" onclick="updateWeather()" style="margin-top: 20px;">Read Sensors</button>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Complete Weather Station</div>
+                        <div class="python-code">
+<span class="comment"># IoT Weather Station with DHT22 and BMP180</span>
+
+<span class="keyword">import</span> time
+<span class="keyword">import</span> board
+<span class="keyword">import</span> busio
+<span class="keyword">import</span> adafruit_dht
+<span class="keyword">import</span> adafruit_bmp180
+<span class="keyword">import</span> requests
+<span class="keyword">from</span> datetime <span class="keyword">import</span> datetime
+
+<span class="keyword">class</span> <span class="function">WeatherStation</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self):
+        <span class="comment"># Initialize sensors</span>
+        self.dht = adafruit_dht.DHT22(board.D4)
+        
+        i2c = busio.I2C(board.SCL, board.SDA)
+        self.bmp = adafruit_bmp180.BMP180(i2c)
+        
+        <span class="comment"># Cloud settings</span>
+        self.API_URL = <span class="string">"https://api.weathercloud.com/set"</span>
+        self.API_KEY = <span class="string">"YOUR_KEY"</span>
+        self.STATION_ID = <span class="string">"STATION_ID"</span>
+    
+    <span class="keyword">def</span> <span class="function">read_sensors</span>(self):
+        <span class="keyword">try</span>:
+            temperature = self.dht.temperature
+            humidity = self.dht.humidity
+            pressure = self.bmp.pressure
+            altitude = self.bmp.altitude
+            
+            <span class="keyword">return</span> {
+                <span class="string">'temperature'</span>: temperature,
+                <span class="string">'humidity'</span>: humidity,
+                <span class="string">'pressure'</span>: pressure,
+                <span class="string">'altitude'</span>: altitude,
+                <span class="string">'timestamp'</span>: datetime.now().isoformat()
+            }
+        <span class="keyword">except</span> RuntimeError <span class="keyword">as</span> error:
+            <span class="function">print</span>(<span class="string">f"Sensor error: {error}"</span>)
+            <span class="keyword">return</span> <span class="keyword">None</span>
+    
+    <span class="keyword">def</span> <span class="function">send_to_cloud</span>(self, data):
+        payload = {
+            <span class="string">'key'</span>: self.API_KEY,
+            <span class="string">'id'</span>: self.STATION_ID,
+            <span class="string">'temp'</span>: data[<span class="string">'temperature'</span>],
+            <span class="string">'hum'</span>: data[<span class="string">'humidity'</span>],
+            <span class="string">'pres'</span>: data[<span class="string">'pressure'</span>]
+        }
+        
+        <span class="keyword">try</span>:
+            response = requests.get(self.API_URL, params=payload)
+            <span class="keyword">if</span> response.status_code == <span class="number">200</span>:
+                <span class="function">print</span>(<span class="string">"✅ Data sent to cloud"</span>)
+        <span class="keyword">except</span> Exception <span class="keyword">as</span> e:
+            <span class="function">print</span>(<span class="string">f"❌ Failed to send: {e}"</span>)
+    
+    <span class="keyword">def</span> <span class="function">log_to_file</span>(self, data):
+        <span class="keyword">with</span> <span class="function">open</span>(<span class="string">'weather_log.csv'</span>, <span class="string">'a'</span>) <span class="keyword">as</span> f:
+            line = <span class="string">f"{data['timestamp']},{data['temperature']},{data['humidity']},{data['pressure']}\n"</span>
+            f.write(line)
+    
+    <span class="keyword">def</span> <span class="function">run</span>(self):
+        <span class="function">print</span>(<span class="string">"⛅ Weather Station Started"</span>)
+        <span class="keyword">while</span> <span class="keyword">True</span>:
+            data = self.read_sensors()
+            <span class="keyword">if</span> data:
+                <span class="function">print</span>(<span class="string">f"Temperature: {data['temperature']}°C"</span>)
+                <span class="function">print</span>(<span class="string">f"Humidity: {data['humidity']}%"</span>)
+                <span class="function">print</span>(<span class="string">f"Pressure: {data['pressure']} hPa"</span>)
+                
+                self.send_to_cloud(data)
+                self.log_to_file(data)
+            
+            time.sleep(<span class="number">300</span>)  <span class="comment"># Read every 5 minutes</span>
+
+<span class="keyword">if</span> __name__ == <span class="string">"__main__"</span>:
+    station = WeatherStation()
+    station.run()
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <h3>🤖 IoT & Robotics with Python</h3>
+        <p style="margin: 20px;">✨ Sensors • Actuators • Robotics • Home Automation • Communication • Projects ✨</p>
+        <div>
+            <a href="index.html">🏠 Home</a>
+            <a href="python-main.html">🐍 Python</a>
+            <a href="oop-basics.html">🏛️ OOP</a>
+            <a href="dsa-fundamentals.html">🏗️ DSA</a>
+            <a href="memory-space.html">💾 Memory</a>
+            <a href="programs.html">📝 Programs</a>
+            <a href="maths.html">🧮 Maths</a>
+            <a href="iot-robotics.html">🤖 IoT & Robotics</a>
+        </div>
+        <p style="margin-top: 30px;">🌟 Build smart devices, control robots, and create the future with Python! 🌟</p>
+    </footer>
+
+    <div id="messageContainer"></div>
+
+    <script>
+        // Message display
+        function showMessage(text) {
+            const container = document.getElementById('messageContainer');
+            const msg = document.createElement('div');
+            msg.className = 'message-box';
+            msg.textContent = text;
+            container.appendChild(msg);
+            setTimeout(() => msg.remove(), 2500);
+        }
+
+        // Topic switching
+        function showTopic(topicId) {
+            document.querySelectorAll('.topic-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.querySelectorAll('.topic-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(topicId).classList.add('active');
+            
+            showMessage(`📚 Showing: ${event.target.textContent}`);
+        }
+
+        // Temperature sensor simulation
+        function updateTemperature() {
+            const temp = Math.floor(Math.random() * 30) + 10;
+            const percent = (temp / 40) * 100;
+            
+            document.getElementById('tempFill').style.height = percent + '%';
+            document.getElementById('tempNeedle').style.transform = `rotate(${temp * 9}deg)`;
+            document.getElementById('tempValue').innerHTML = temp + '°C';
+            
+            showMessage(`🌡️ Temperature: ${temp}°C`);
+        }
+
+        // Distance sensor simulation
+        function updateDistance() {
+            const dist = Math.floor(Math.random() * 100) + 10;
+            document.getElementById('distanceFill').style.width = dist + '%';
+            document.getElementById('distanceValue').innerHTML = `Distance: ${dist} cm`;
+            showMessage(`📏 Distance: ${dist} cm`);
+        }
+
+        // Servo control
+        function moveServo(angle) {
+            const arm = document.getElementById('servoArm');
+            arm.style.transform = `rotate(${angle}deg)`;
+            showMessage(`🔄 Servo moved to ${angle}°`);
+        }
+
+        // Robot movement
+        let robotX = 125, robotY = 125;
+        
+        function moveRobot(direction) {
+            const robot = document.getElementById('robot');
+            const step = 20;
+            
+            switch(direction) {
+                case 'up': robotY = Math.max(25, robotY - step); break;
+                case 'down': robotY = Math.min(275, robotY + step); break;
+                case 'left': robotX = Math.max(25, robotX - step); break;
+                case 'right': robotX = Math.min(275, robotX + step); break;
+            }
+            
+            robot.style.top = robotY + 'px';
+            robot.style.left = robotX + 'px';
+            
+            // Check for target (50,50)
+            if (Math.abs(robotX - 50) < 20 && Math.abs(robotY - 50) < 20) {
+                document.getElementById('robotStatus').innerHTML = '🎯 Target reached!';
+                showMessage('🎯 Robot found the target!');
+            } else {
+                document.getElementById('robotStatus').innerHTML = `Position: (${robotX}, ${robotY})`;
+            }
+        }
+
+        function resetRobot() {
+            robotX = 125;
+            robotY = 125;
+            const robot = document.getElementById('robot');
+            robot.style.top = robotY + 'px';
+            robot.style.left = robotX + 'px';
+            document.getElementById('robotStatus').innerHTML = 'Robot reset to start';
+            showMessage('🔄 Robot reset');
+        }
+
+        // Obstacle avoidance
+        function avoidObstacle() {
+            const front = Math.random() * 50;
+            const left = Math.random() * 50;
+            const right = Math.random() * 50;
+            
+            document.getElementById('frontSensor').innerHTML = front.toFixed(0) + 'cm';
+            document.getElementById('leftSensor').innerHTML = left.toFixed(0) + 'cm';
+            document.getElementById('rightSensor').innerHTML = right.toFixed(0) + 'cm';
+            
+            let action;
+            if (front > 20) {
+                action = 'Moving forward';
+            } else if (left > right) {
+                action = 'Turning left';
+            } else {
+                action = 'Turning right';
+            }
+            
+            document.getElementById('avoidStatus').innerHTML = action;
+            showMessage(`🚧 ${action}`);
+        }
+
+        // Home automation
+        let lights = [false, false, false];
+        
+        function toggleLight(num) {
+            lights[num-1] = !lights[num-1];
+            const light = document.getElementById(`light${num}`);
+            light.className = 'room-light ' + (lights[num-1] ? 'on' : 'off');
+            showMessage(`💡 Light ${num} turned ${lights[num-1] ? 'ON' : 'OFF'}`);
+        }
+
+        // Thermostat
+        let currentTemp = 22;
+        let targetTemp = 24;
+        
+        function adjustTarget(delta) {
+            targetTemp += delta;
+            document.getElementById('targetTemp').innerHTML = targetTemp + '°C';
+            
+            if (currentTemp < targetTemp - 1) {
+                document.getElementById('thermostatStatus').innerHTML = '🔥 Heating ON';
+            } else if (currentTemp > targetTemp + 1) {
+                document.getElementById('thermostatStatus').innerHTML = '❄️ Cooling ON';
+            } else {
+                document.getElementById('thermostatStatus').innerHTML = '✅ Temperature OK';
+            }
+            
+            showMessage(`🌡️ Target set to ${targetTemp}°C`);
+        }
+
+        // Security system
+        function simulateMotion() {
+            const alert = document.getElementById('securityAlert');
+            alert.style.display = 'block';
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 3000);
+            showMessage('🚨 MOTION DETECTED!');
+        }
+
+        // Plant monitor
+        function waterPlant() {
+            document.getElementById('moisture').innerHTML = '100%';
+            document.getElementById('moistureBar').style.width = '100%';
+            document.getElementById('plantStatus').innerHTML = '💧 Plant watered!';
+            showMessage('💧 Watering plant...');
+            
+            setTimeout(() => {
+                document.getElementById('moisture').innerHTML = '45%';
+                document.getElementById('moistureBar').style.width = '45%';
+                document.getElementById('plantStatus').innerHTML = 'Plant is healthy!';
+            }, 3000);
+        }
+
+        // WiFi car
+        function simulateCar(command) {
+            const commands = {
+                'F': 'Moving Forward',
+                'B': 'Moving Backward',
+                'L': 'Turning Left',
+                'R': 'Turning Right',
+                'S': 'Stopping'
+            };
+            document.getElementById('carStatus').innerHTML = commands[command];
+            showMessage(`🚗 ${commands[command]}`);
+        }
+
+        // Weather station
+        function updateWeather() {
+            document.getElementById('weatherTemp').innerHTML = (Math.random() * 15 + 15).toFixed(1) + '°C';
+            document.getElementById('weatherHumidity').innerHTML = Math.floor(Math.random() * 40 + 40) + '%';
+            document.getElementById('weatherPressure').innerHTML = Math.floor(Math.random() * 30 + 1000) + ' hPa';
+            document.getElementById('weatherWind').innerHTML = Math.floor(Math.random() * 15) + ' km/h';
+            showMessage('⛅ Weather sensors read');
+        }
+
+        // Initialize
+        window.onload = function() {
+            updateTemperature();
+            updateDistance();
+            // Set initial dice for probability
+            setTimeout(() => {
+                const dice = document.getElementById('dice');
+                if (dice) {
+                    const dots = dice.children;
+                    for (let dot of dots) {
+                        dot.classList.remove('active');
+                    }
+                    if (dots[4]) dots[4].classList.add('active');
+                }
+            }, 100);
+        };
+    </script>
+</body>
+</html>

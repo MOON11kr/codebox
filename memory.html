@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory & Space Complexity - Complete Guide | Code with Karishma</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #2C3E50;
+            line-height: 1.6;
+        }
+
+        /* ========== MAIN NAVIGATION ========== */
+        .main-nav {
+            background: white;
+            padding: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid #FFD93D;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FF6B6B, #4ECDC4);
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-item {
+            padding: 10px 18px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            font-size: 0.95rem;
+        }
+
+        .nav-item:hover { transform: translateY(-2px); }
+        .nav-item.python { background: #4ECDC4; color: white; }
+        .nav-item.oop { background: #9B59B6; color: white; }
+        .nav-item.dsa { background: #FF6B6B; color: white; }
+        .nav-item.memory { background: #3498db; color: white; }
+        .nav-item.programs { background: #F39C12; color: white; }
+        .nav-item.maths { background: #2C3E50; color: white; }
+        .nav-item.active { border: 4px solid #FFD93D; transform: scale(1.05); }
+
+        /* ========== PAGE HEADER ========== */
+        .page-header {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            text-align: center;
+            padding: 2.5rem;
+            border-bottom: 5px solid #FFD93D;
+        }
+
+        .page-header h1 {
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 4px 4px 0 #1F618D;
+        }
+
+        .page-header p {
+            font-size: 1.5rem;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 40px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        /* ========== TOPIC NAVIGATION ========== */
+        .topic-nav {
+            max-width: 1200px;
+            margin: 30px auto;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 0 20px;
+        }
+
+        .topic-nav-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+            color: #2C3E50;
+            border: 3px solid #3498db;
+        }
+
+        .topic-nav-btn:hover {
+            background: #3498db;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .topic-nav-btn.active {
+            background: #3498db;
+            color: white;
+            box-shadow: 0 5px 0 #1F618D;
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Topic Sections */
+        .topic-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .topic-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Content Cards */
+        .content-card {
+            background: white;
+            border-radius: 50px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border: 5px solid #3498db;
+        }
+
+        .card-title {
+            font-size: 2.5rem;
+            color: #3498db;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 4px dashed #FFD93D;
+            padding-bottom: 20px;
+        }
+
+        .card-title .icon {
+            font-size: 3rem;
+        }
+
+        /* Visual Sections */
+        .visual-container {
+            background: #F0F7FF;
+            border-radius: 40px;
+            padding: 40px;
+            margin: 30px 0;
+            border: 3px solid #3498db;
+        }
+
+        .visual-title {
+            font-size: 1.8rem;
+            color: #3498db;
+            margin-bottom: 25px;
+        }
+
+        /* Memory Grid */
+        .memory-grid {
+            background: #2C3E50;
+            padding: 30px;
+            border-radius: 40px;
+            border: 4px solid #FFD93D;
+            overflow-x: auto;
+        }
+
+        .memory-row {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            font-family: monospace;
+        }
+
+        .address {
+            width: 100px;
+            color: #FFD93D;
+            font-size: 1rem;
+        }
+
+        .bytes {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .byte {
+            width: 60px;
+            height: 60px;
+            background: #34495E;
+            border: 2px solid #FFD93D;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .byte.used {
+            background: #4ECDC4;
+            border: 3px solid white;
+        }
+
+        .byte.stack {
+            background: #FF6B6B;
+        }
+
+        .byte.heap {
+            background: #9B59B6;
+        }
+
+        .byte .value {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .byte .type {
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+
+        /* Code Blocks - FIXED WITH PROPER SPACING */
+        .code-block {
+            background: #2C3E50;
+            border-radius: 30px;
+            padding: 30px;
+            margin: 30px 0;
+            border-left: 10px solid #FFD93D;
+            font-family: 'Courier New', monospace;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+
+        .code-title {
+            color: #FFD93D;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .code-content {
+            color: #A8E6CF;
+            font-size: 1rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Python code specific styling */
+        .python-code {
+            display: block;
+            background: #1E2B3A;
+            padding: 25px;
+            border-radius: 20px;
+            color: #FFB6B6;
+            font-family: 'Courier New', monospace;
+            line-height: 2;
+            white-space: pre-wrap;
+            tab-size: 4;
+        }
+
+        .python-code .comment {
+            color: #6A9955;
+        }
+
+        .python-code .keyword {
+            color: #569CD6;
+            font-weight: bold;
+        }
+
+        .python-code .string {
+            color: #CE9178;
+        }
+
+        .python-code .function {
+            color: #DCDCAA;
+        }
+
+        .python-code .number {
+            color: #B5CEA8;
+        }
+
+        /* Stack vs Heap */
+        .memory-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .stack-box, .heap-box {
+            background: white;
+            border-radius: 40px;
+            padding: 25px;
+            border: 4px solid;
+        }
+
+        .stack-box {
+            border-color: #FF6B6B;
+        }
+
+        .heap-box {
+            border-color: #9B59B6;
+        }
+
+        .box-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .stack-visual {
+            background: #2C3E50;
+            padding: 20px;
+            border-radius: 30px;
+        }
+
+        .stack-frame {
+            background: #FF6B6B;
+            color: white;
+            padding: 15px;
+            border-radius: 20px;
+            margin: 10px 0;
+            border: 3px solid white;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        .stack-frame::before {
+            content: "⬆️";
+            position: absolute;
+            left: -25px;
+            color: #FFD93D;
+        }
+
+        .heap-visual {
+            background: #2C3E50;
+            padding: 20px;
+            border-radius: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .heap-object {
+            background: #9B59B6;
+            color: white;
+            padding: 15px;
+            border-radius: 20px;
+            border: 3px solid white;
+            flex: 1 1 auto;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        /* Complexity Cards */
+        .complexity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .complexity-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 40px;
+            padding: 30px;
+            color: white;
+            text-align: center;
+        }
+
+        .complexity-card .big-o {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+        }
+
+        .complexity-card .example {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 30px;
+            margin-top: 20px;
+            font-size: 1rem;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+        }
+
+        /* Growth Chart */
+        .growth-chart {
+            background: #2C3E50;
+            padding: 40px;
+            border-radius: 40px;
+            margin: 30px 0;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 40px 0;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            background: #F0F7FF;
+            border-radius: 30px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 8px solid #3498db;
+        }
+
+        .info-title {
+            font-size: 1.3rem;
+            color: #3498db;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tip-box {
+            background: #FFD93D;
+            border-radius: 30px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #2C3E50;
+            font-weight: bold;
+        }
+
+        .warning-box {
+            background: #FF6B6B;
+            color: white;
+            border-radius: 30px;
+            padding: 20px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        /* Control Panel */
+        .control-panel {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #3498db;
+            color: white;
+            border: 3px solid white;
+            box-shadow: 0 5px 0 #1F618D;
+        }
+
+        .btn:hover { transform: translateY(-2px); }
+        .btn:active { transform: translateY(3px); box-shadow: none; }
+
+        .btn-warning {
+            background: #FF6B6B;
+            box-shadow: 0 5px 0 #C0392B;
+        }
+
+        .btn-success {
+            background: #27AE60;
+            box-shadow: 0 5px 0 #1E8449;
+        }
+
+        /* Message */
+        .message-box {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 8px 0 #2C3E50;
+            border: 4px solid #3498db;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+            max-width: 350px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #2C3E50 0%, #3498db 100%);
+            color: white;
+            text-align: center;
+            padding: 50px;
+            margin-top: 80px;
+            border-top: 8px solid #FFD93D;
+        }
+
+        .footer a {
+            color: #FFD93D;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            background: rgba(255,255,255,0.1);
+            display: inline-block;
+            margin: 5px;
+        }
+
+        .footer a:hover {
+            background: #FFD93D;
+            color: #2C3E50;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .memory-comparison {
+                grid-template-columns: 1fr;
+            }
+            .complexity-grid {
+                grid-template-columns: 1fr;
+            }
+            .card-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== MAIN NAVIGATION ========== -->
+    <div class="nav-bar">
+    <div class="nav-links">
+        <a href="index.html" class="home-link">🏠 Home</a>
+        <div class="nav-menu">
+            <a href="python-main.html" class="nav-menu-item python">🐍 Python Basics (6-8)</a>
+            <a href="python-adv1.html" class="nav-menu-item python-adv1">🚀 Python Adv 1 (9-10)</a>
+            <a href="python-adv2.html" class="nav-menu-item python-adv2">💫 Python Adv 2 (11-12)</a>
+            <a href="dsa-fundamentals.html" class="nav-menu-item dsa">🏗️ DSA (6-12)</a>
+            <a href="oop-basics.html" class="nav-menu-item oop">🏛️ OOP Basics (9-10)</a>
+            <a href="oop-advanced.html" class="nav-menu-item oop-adv">🚀 OOP Adv (11-12)</a>
+            <a href="memory-space.html" class="nav-menu-item memory">💾 Memory & Space</a>
+            <a href="programs.html" class="nav-menu-item programs">📝 Programs</a>
+            <a href="maths.html" class="nav-menu-item maths">🧮 Maths</a>
+            <a href="iot-robotics.html" class="nav-menu-item iot">🤖 IoT & Robotics</a>
+            <a href="careers.html" class="nav-menu-item careers">🎯 Careers</a>
+        </div>
+    </div>
+</div>
+
+    <!-- ========== PAGE HEADER ========== -->
+    <header class="page-header">
+        <h1>💾 Memory & Space Complexity</h1>
+        <p>✨ Master Memory Management Like a Pro ✨</p>
+    </header>
+
+    <!-- ========== TOPIC NAVIGATION ========== -->
+    <div class="topic-nav">
+        <button class="topic-nav-btn active" onclick="showTopic('basics')">📦 Memory Basics</button>
+        <button class="topic-nav-btn" onclick="showTopic('stack-heap')">🥞 Stack vs Heap</button>
+        <button class="topic-nav-btn" onclick="showTopic('complexity')">📊 Space Complexity</button>
+        <button class="topic-nav-btn" onclick="showTopic('leaks')">⚠️ Memory Leaks</button>
+        <button class="topic-nav-btn" onclick="showTopic('optimization')">⚡ Optimization</button>
+        <button class="topic-nav-btn" onclick="showTopic('advanced')">🔬 Advanced Concepts</button>
+    </div>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="container">
+        
+        <!-- ========== TOPIC 1: MEMORY BASICS ========== -->
+        <div class="topic-section active" id="basics">
+            <div class="content-card">
+                <div class="card-title">
+                    <span class="icon">📦</span>
+                    <span>Memory Basics - How Computers Store Data</span>
+                </div>
+
+                <div class="visual-container">
+                    <div class="visual-title">🎯 Computer Memory = Giant Grid of Addressable Cells</div>
+                    
+                    <div class="memory-grid">
+                        <div class="memory-row">
+                            <div class="address">0x1000</div>
+                            <div class="bytes">
+                                <div class="byte used">
+                                    <span class="value">42</span>
+                                    <span class="type">int</span>
+                                </div>
+                                <div class="byte">
+                                    <span class="value">?</span>
+                                    <span class="type">free</span>
+                                </div>
+                                <div class="byte used">
+                                    <span class="value">'A'</span>
+                                    <span class="type">char</span>
+                                </div>
+                                <div class="byte">
+                                    <span class="value">?</span>
+                                    <span class="type">free</span>
+                                </div>
+                                <div class="byte used">
+                                    <span class="value">3.14</span>
+                                    <span class="type">float</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="memory-row">
+                            <div class="address">0x1008</div>
+                            <div class="bytes">
+                                <div class="byte used">
+                                    <span class="value">True</span>
+                                    <span class="type">bool</span>
+                                </div>
+                                <div class="byte used">
+                                    <span class="value">100</span>
+                                    <span class="type">int</span>
+                                </div>
+                                <div class="byte">
+                                    <span class="value">?</span>
+                                    <span class="type">free</span>
+                                </div>
+                                <div class="byte">
+                                    <span class="value">?</span>
+                                    <span class="type">free</span>
+                                </div>
+                                <div class="byte used">
+                                    <span class="value">255</span>
+                                    <span class="type">byte</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-title">
+                            <span>🔍</span>
+                            <span>Understanding Memory Addresses</span>
+                        </div>
+                        <p>Every byte in memory has a unique address (like house numbers). The CPU reads data by specifying these addresses.</p>
+                        <p><strong>Example:</strong> To read the integer 42 at address 0x1000, the CPU sends a request: "Give me the data at address 0x1000"</p>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-title">🐍 Python - Checking Memory Usage</div>
+                    <div class="python-code">
+<span class="keyword">import</span> <span class="function">sys</span>
+
+<span class="comment"># Check memory usage of different data types</span>
+<span class="function">print</span>(<span class="string">f"int: {sys.getsizeof(42)} bytes"</span>)
+<span class="function">print</span>(<span class="string">f"float: {sys.getsizeof(3.14)} bytes"</span>)
+<span class="function">print</span>(<span class="string">f"bool: {sys.getsizeof(True)} bytes"</span>)
+<span class="function">print</span>(<span class="string">f"string (5 chars): {sys.getsizeof('Hello')} bytes"</span>)
+<span class="function">print</span>(<span class="string">f"list (5 items): {sys.getsizeof([1,2,3,4,5])} bytes"</span>)
+<span class="function">print</span>(<span class="string">f"dict (3 items): {sys.getsizeof({'a':1, 'b':2, 'c':3})} bytes"</span>)
+
+<span class="function">print</span>(<span class="string">"\n"</span>)  <span class="comment"># Empty line for spacing</span>
+
+<span class="comment"># Memory addresses (in CPython)</span>
+x = <span class="number">42</span>
+y = x
+<span class="function">print</span>(<span class="string">f"x address: {id(x)}"</span>)  <span class="comment"># Memory address of x</span>
+<span class="function">print</span>(<span class="string">f"y address: {id(y)}"</span>)  <span class="comment"># Same as x! (same object)</span>
+
+<span class="comment"># Modifying immutable types creates new objects</span>
+x = <span class="number">100</span>  <span class="comment"># New object, new address</span>
+<span class="function">print</span>(<span class="string">f"x new address: {id(x)}"</span>)
+
+<span class="function">print</span>(<span class="string">"\n"</span>)
+
+<span class="comment"># Mutable objects can be modified in-place</span>
+list1 = [<span class="number">1</span>,<span class="number">2</span>,<span class="number">3</span>]
+list2 = list1  <span class="comment"># Both reference same list</span>
+list2[<span class="number">0</span>] = <span class="number">99</span>  <span class="comment"># Modify through one reference</span>
+<span class="function">print</span>(<span class="string">f"list1: {list1}"</span>)  <span class="comment"># [99,2,3] - changed!</span>
+                    </div>
+                </div>
+
+                <div class="complexity-grid">
+                    <div class="complexity-card">
+                        <h3>1 Byte</h3>
+                        <div class="big-o">8 bits</div>
+                        <p>Smallest addressable unit</p>
+                        <div class="example">Stores 0-255 or a single character</div>
+                    </div>
+                    <div class="complexity-card">
+                        <h3>4 Bytes</h3>
+                        <div class="big-o">32 bits</div>
+                        <p>Size of an integer</p>
+                        <div class="example">Stores numbers from -2B to +2B</div>
+                    </div>
+                    <div class="complexity-card">
+                        <h3>8 Bytes</h3>
+                        <div class="big-o">64 bits</div>
+                        <p>Size of a float/pointer</p>
+                        <div class="example">Stores decimals or memory addresses</div>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    💡 <strong>Pro Tip:</strong> Python objects have overhead! A simple integer takes 28 bytes in CPython (not 4) because it's an object with type information, reference count, etc.
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== TOPIC 2: STACK VS HEAP ========== -->
+        <div class="topic-section" id="stack-heap">
+            <div class="content-card">
+                <div class="card-title">
+                    <span class="icon">🥞</span>
+                    <span>Stack vs Heap Memory - Two Memory Regions</span>
+                </div>
+
+                <div class="memory-comparison">
+                    <!-- Stack -->
+                    <div class="stack-box">
+                        <div class="box-header">
+                            <span>🥞 Stack Memory</span>
+                        </div>
+                        <div class="stack-visual" id="stackVisual">
+                            <div class="stack-frame">
+                                <strong>main()</strong><br>
+                                x = 10, y = 20<br>
+                                <small>args: None</small>
+                            </div>
+                            <div class="stack-frame">
+                                <strong>factorial(n=5)</strong><br>
+                                result = ?<br>
+                                <small>waiting for recursive call</small>
+                            </div>
+                            <div class="stack-frame">
+                                <strong>factorial(n=4)</strong><br>
+                                result = ?<br>
+                                <small>waiting...</small>
+                            </div>
+                        </div>
+                        <div class="info-box" style="margin-top: 20px;">
+                            <h4>🥞 Stack Characteristics</h4>
+                            <ul style="list-style: none;">
+                                <li>✅ <strong>Fast</strong> allocation/deallocation (just move stack pointer)</li>
+                                <li>✅ <strong>Automatic</strong> management (variables die when function returns)</li>
+                                <li>✅ <strong>LIFO</strong> (Last In, First Out) - like a stack of plates</li>
+                                <li>❌ <strong>Limited size</strong> (~1-8 MB per thread)</li>
+                                <li>❌ Can cause <strong>stack overflow</strong> with deep recursion</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Heap -->
+                    <div class="heap-box">
+                        <div class="box-header">
+                            <span>🗄️ Heap Memory</span>
+                        </div>
+                        <div class="heap-visual" id="heapVisual">
+                            <div class="heap-object">
+                                🧵 String<br>
+                                "Hello World"<br>
+                                <small>address: 0x7f8a4c</small>
+                            </div>
+                            <div class="heap-object">
+                                📋 List<br>
+                                [1,2,3,4,5]<br>
+                                <small>address: 0x7f8a5d</small>
+                            </div>
+                            <div class="heap-object">
+                                🏷️ Student<br>
+                                name="Alice"<br>
+                                <small>address: 0x7f8a6e</small>
+                            </div>
+                            <div class="heap-object">
+                                🔗 Dict<br>
+                                {"a":1, "b":2}<br>
+                                <small>address: 0x7f8a7f</small>
+                            </div>
+                        </div>
+                        <div class="info-box" style="margin-top: 20px;">
+                            <h4>🗄️ Heap Characteristics</h4>
+                            <ul style="list-style: none;">
+                                <li>✅ <strong>Flexible</strong> size (limited only by RAM)</li>
+                                <li>✅ <strong>Global access</strong> (any function can access via pointer)</li>
+                                <li>✅ Objects live until <strong>explicitly freed</strong> or GC'd</li>
+                                <li>❌ <strong>Slower</strong> allocation (need to find free space)</li>
+                                <li>❌ Can cause <strong>memory leaks</strong> if not managed properly</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-panel">
+                    <button class="btn" onclick="simulateFunctionCall()">📞 Call Function (add stack frame)</button>
+                    <button class="btn" onclick="simulateReturn()">↩️ Return Function (pop stack)</button>
+                    <button class="btn" onclick="simulateHeapAlloc()">🎯 Allocate Heap Object</button>
+                    <button class="btn btn-warning" onclick="simulateStackOverflow()">⚠️ Cause Stack Overflow</button>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-title">🐍 Python - Stack vs Heap Examples</div>
+                    <div class="python-code">
+<span class="keyword">def</span> <span class="function">factorial</span>(n):
+    <span class="comment"># Each recursive call adds a STACK frame</span>
+    <span class="keyword">if</span> n <= <span class="number">1</span>:
+        <span class="keyword">return</span> <span class="number">1</span>
+    <span class="comment"># Local variables live on STACK</span>
+    result = n * factorial(n - <span class="number">1</span>)
+    <span class="keyword">return</span> result
+
+
+<span class="keyword">def</span> <span class="function">create_large_list</span>():
+    <span class="comment"># The list object lives on HEAP</span>
+    <span class="comment"># The variable 'data' (reference) lives on STACK</span>
+    data = [i <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">1000000</span>)]  <span class="comment"># HEAP: big list</span>
+    <span class="keyword">return</span> data  <span class="comment"># Returns reference (8 bytes on stack)</span>
+
+
+<span class="function">print</span>(<span class="string">"\n--- What lives where? ---\n"</span>)
+<span class="function">print</span>(<span class="string">"STACK:"</span>)
+<span class="function">print</span>(<span class="string">"  - Function call frames"</span>)
+<span class="function">print</span>(<span class="string">"  - Local variables (primitives, references)"</span>)
+<span class="function">print</span>(<span class="string">"  - Function arguments\n"</span>)
+
+<span class="function">print</span>(<span class="string">"HEAP:"</span>)
+<span class="function">print</span>(<span class="string">"  - Objects (lists, dicts, instances)"</span>)
+<span class="function">print</span>(<span class="string">"  - Strings"</span>)
+<span class="function">print</span>(<span class="string">"  - Anything that can grow\n"</span>)
+
+
+<span class="keyword">import</span> <span class="function">sys</span>
+<span class="keyword">import</span> <span class="function">inspect</span>
+
+
+<span class="keyword">def</span> <span class="function">show_stack_depth</span>():
+    <span class="comment">"""Show current stack depth"""</span>
+    frame = sys._getframe()
+    depth = <span class="number">0</span>
+    <span class="keyword">while</span> frame:
+        depth += <span class="number">1</span>
+        frame = frame.f_back
+    <span class="function">print</span>(<span class="string">f"Current stack depth: {depth}"</span>)
+
+
+<span class="keyword">def</span> <span class="function">recursive_depth</span>(n):
+    <span class="comment">"""Recursive function to show stack growth"""</span>
+    <span class="function">print</span>(<span class="string">f"Depth {n}: stack frame at {id(n)}"</span>)
+    <span class="keyword">if</span> n > <span class="number">0</span>:
+        recursive_depth(n - <span class="number">1</span>)
+
+<span class="comment"># Try it (careful with large n!)</span>
+<span class="comment"># recursive_depth(10)</span>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    💡 <strong>Pro Tip:</strong> In Python, EVERYTHING is on the heap! Variables on the stack just hold REFERENCES to heap objects. This is why Python can handle dynamic typing - objects carry their type info on the heap.
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== TOPIC 3: SPACE COMPLEXITY ========== -->
+        <div class="topic-section" id="complexity">
+            <div class="content-card">
+                <div class="card-title">
+                    <span class="icon">📊</span>
+                    <span>Space Complexity - How Memory Usage Grows</span>
+                </div>
+
+                <div class="growth-chart">
+                    <div class="visual-title">📈 Memory Growth Patterns</div>
+                    <div class="chart-container">
+                        <svg viewBox="0 0 600 300">
+                            <!-- Grid lines -->
+                            <line x1="50" y1="250" x2="550" y2="250" stroke="#FFD93D" stroke-width="2"/>
+                            <line x1="50" y1="50" x2="50" y2="250" stroke="#FFD93D" stroke-width="2"/>
+                            
+                            <!-- O(1) - Constant -->
+                            <line x1="50" y1="200" x2="550" y2="200" stroke="#FF6B6B" stroke-width="4"/>
+                            <text x="560" y="200" fill="#FF6B6B" font-weight="bold">O(1)</text>
+                            
+                            <!-- O(n) - Linear -->
+                            <line x1="50" y1="250" x2="550" y2="50" stroke="#4ECDC4" stroke-width="4"/>
+                            <text x="560" y="70" fill="#4ECDC4" font-weight="bold">O(n)</text>
+                            
+                            <!-- O(n²) - Quadratic -->
+                            <path d="M 50 250 Q 200 150, 550 0" stroke="#9B59B6" stroke-width="4" fill="none"/>
+                            <text x="560" y="20" fill="#9B59B6" font-weight="bold">O(n²)</text>
+                            
+                            <!-- Labels -->
+                            <text x="20" y="140" fill="white" transform="rotate(-90,20,140)">Memory</text>
+                            <text x="300" y="280" fill="white">Input Size (n)</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="complexity-grid">
+                    <div class="complexity-card">
+                        <h3>O(1) - Constant</h3>
+                        <div class="big-o">O(1)</div>
+                        <p>Memory usage DOESN'T change with input size</p>
+                        <div class="example">
+<span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">add</span>(a, b):
+    result = a + b
+    <span style="color: #DCDCAA;">return</span> result
+<span style="color: #6A9955;"># Always uses 3 variables regardless of input</span>
+                        </div>
+                    </div>
+
+                    <div class="complexity-card">
+                        <h3>O(n) - Linear</h3>
+                        <div class="big-o">O(n)</div>
+                        <p>Memory grows proportionally to input</p>
+                        <div class="example">
+<span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">copy_list</span>(arr):
+    new = []
+    <span style="color: #DCDCAA;">for</span> x <span style="color: #DCDCAA;">in</span> arr:
+        new.append(x)
+    <span style="color: #DCDCAA;">return</span> new
+<span style="color: #6A9955;"># Creates n new elements</span>
+                        </div>
+                    </div>
+
+                    <div class="complexity-card">
+                        <h3>O(n²) - Quadratic</h3>
+                        <div class="big-o">O(n²)</div>
+                        <p>Memory grows with square of input</p>
+                        <div class="example">
+<span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">create_matrix</span>(n):
+    matrix = []
+    <span style="color: #DCDCAA;">for</span> i <span style="color: #DCDCAA;">in</span> <span style="color: #569CD6;">range</span>(n):
+        row = [<span style="color: #B5CEA8;">0</span>] * n
+        matrix.append(row)
+    <span style="color: #DCDCAA;">return</span> matrix
+<span style="color: #6A9955;"># Creates n×n = n² elements</span>
+                        </div>
+                    </div>
+
+                    <div class="complexity-card">
+                        <h3>O(log n) - Logarithmic</h3>
+                        <div class="big-o">O(log n)</div>
+                        <p>Memory grows slowly (divide & conquer)</p>
+                        <div class="example">
+<span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">binary_search</span>(arr, target):
+    <span style="color: #6A9955;"># Recursion depth = log n</span>
+    mid = <span style="color: #569CD6;">len</span>(arr)//<span style="color: #B5CEA8;">2</span>
+    <span style="color: #DCDCAA;">if</span> arr[mid] == target:
+        <span style="color: #DCDCAA;">return</span> mid
+    <span style="color: #DCDCAA;">elif</span> target < arr[mid]:
+        <span style="color: #DCDCAA;">return</span> binary_search(arr[:mid], target)
+    <span style="color: #DCDCAA;">else</span>:
+        <span style="color: #DCDCAA;">return</span> binary_search(arr[mid+<span style="color: #B5CEA8;">1</span>:], target)
+<span style="color: #6A9955;"># Stack depth = log n</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-title">
+                        <span>🔬</span>
+                        <span>Space Complexity Analysis Examples</span>
+                    </div>
+                    
+                    <h4>Example 1: Sum Array</h4>
+                    <div class="python-code">
+<span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">sum_array</span>(arr):
+    total = <span style="color: #B5CEA8;">0</span>
+    <span style="color: #DCDCAA;">for</span> x <span style="color: #DCDCAA;">in</span> arr:
+        total += x
+    <span style="color: #DCDCAA;">return</span> total
+<span style="color: #6A9955;"># Space: O(1) - only one variable regardless of array size</span>
+                    </div>
+
+                    <h4>Example 2: Fibonacci (Recursive)</h4>
+                    <div class="python-code">
+<span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">fib</span>(n):
+    <span style="color: #DCDCAA;">if</span> n <= <span style="color: #B5CEA8;">1</span>:
+        <span style="color: #DCDCAA;">return</span> n
+    <span style="color: #DCDCAA;">return</span> fib(n-<span style="color: #B5CEA8;">1</span>) + fib(n-<span style="color: #B5CEA8;">2</span>)
+<span style="color: #6A9955;"># Space: O(n) - recursion depth = n</span>
+<span style="color: #6A9955;"># Each call adds a frame to stack</span>
+                    </div>
+
+                    <h4>Example 3: Fibonacci (Memoized)</h4>
+                    <div class="python-code">
+<span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">fib_memo</span>(n, memo={}):
+    <span style="color: #DCDCAA;">if</span> n <span style="color: #DCDCAA;">in</span> memo:
+        <span style="color: #DCDCAA;">return</span> memo[n]
+    <span style="color: #DCDCAA;">if</span> n <= <span style="color: #B5CEA8;">1</span>:
+        <span style="color: #DCDCAA;">return</span> n
+    memo[n] = fib_memo(n-<span style="color: #B5CEA8;">1</span>, memo) + fib_memo(n-<span style="color: #B5CEA8;">2</span>, memo)
+    <span style="color: #DCDCAA;">return</span> memo[n]
+<span style="color: #6A9955;"># Space: O(n) - memo dictionary stores n values</span>
+<span style="color: #6A9955;"># Time: O(n) instead of O(2ⁿ) - space-time tradeoff!</span>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    💡 <strong>Space-Time Tradeoff:</strong> Sometimes using more memory can make your algorithm much faster. Example: Memoization (caching) uses O(n) space but reduces time from O(2ⁿ) to O(n)!
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== TOPIC 4: MEMORY LEAKS ========== -->
+        <div class="topic-section" id="leaks">
+            <div class="content-card">
+                <div class="card-title">
+                    <span class="icon">⚠️</span>
+                    <span>Memory Leaks - When Memory is Never Freed</span>
+                </div>
+
+                <div class="leak-demo">
+                    <div class="visual-title">🎯 Objects with/without references</div>
+                    <div class="leak-visual" id="leakVisual">
+                        <div class="leak-object" id="obj1">
+                            🔗 Object 1<br>
+                            <small>referenced by main</small>
+                        </div>
+                        <div class="leak-object" id="obj2">
+                            🔗 Object 2<br>
+                            <small>referenced by list</small>
+                        </div>
+                        <div class="leak-object unreachable" id="obj3">
+                            💔 Object 3<br>
+                            <small>NO REFERENCES!</small>
+                        </div>
+                        <div class="leak-object unreachable" id="obj4">
+                            💔 Object 4<br>
+                            <small>NO REFERENCES!</small>
+                        </div>
+                    </div>
+
+                    <div class="control-panel">
+                        <button class="btn btn-warning" onclick="createLeak()">⚠️ Create Leaked Objects</button>
+                        <button class="btn btn-success" onclick="runGC()">🧹 Run Garbage Collector</button>
+                        <button class="btn" onclick="createCircularRef()">🔄 Create Circular Reference</button>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-title">🐍 Python - Common Memory Leak Patterns</div>
+                    <div class="python-code">
+<span style="color: #6A9955;"># ========== 1. UNBOUNDED CACHES ==========</span>
+cache = []  <span style="color: #6A9955;"># Global cache grows forever</span>
+
+<span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">process_item</span>(item):
+    cache.append(item)  <span style="color: #6A9955;"># Never cleared!</span>
+    <span style="color: #6A9955;"># ... process item</span>
+
+<span style="color: #6A9955;"># FIX: Use LRU cache or set maximum size</span>
+<span style="color: #DCDCAA;">from</span> functools <span style="color: #DCDCAA;">import</span> lru_cache
+
+<span style="color: #569CD6;">@lru_cache</span>(maxsize=<span style="color: #B5CEA8;">128</span>)
+<span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">cached_function</span>(arg):
+    <span style="color: #DCDCAA;">return</span> arg * <span style="color: #B5CEA8;">2</span>
+
+
+<span style="color: #6A9955;"># ========== 2. GLOBAL VARIABLES ==========</span>
+big_data = []  <span style="color: #6A9955;"># Lives forever</span>
+
+<span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">load_data</span>():
+    <span style="color: #DCDCAA;">for</span> i <span style="color: #DCDCAA;">in</span> <span style="color: #569CD6;">range</span>(<span style="color: #B5CEA8;">1000000</span>):
+        big_data.append(i)  <span style="color: #6A9955;"># Never released</span>
+<span style="color: #6A9955;"># FIX: Use local variables when possible</span>
+
+
+<span style="color: #6A9955;"># ========== 3. CIRCULAR REFERENCES ==========</span>
+<span style="color: #DCDCAA;">class</span> <span style="color: #569CD6;">Parent</span>:
+    <span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">__init__</span>(self):
+        self.children = []
+
+<span style="color: #DCDCAA;">class</span> <span style="color: #569CD6;">Child</span>:
+    <span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">__init__</span>(self, parent):
+        self.parent = parent  <span style="color: #6A9955;"># Circular reference!</span>
+
+<span style="color: #6A9955;"># Python's GC handles this, but in some languages it's a problem</span>
+<span style="color: #DCDCAA;">import</span> gc
+<span style="color: #569CD6;">print</span>(<span style="color: #DCDCAA;">f</span><span style="color: #CE9178;">"Garbage collector enabled: {gc.isenabled()}"</span>)
+
+
+<span style="color: #6A9955;"># ========== 4. UNCLOSED RESOURCES ==========</span>
+<span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">read_file_problem</span>():
+    f = <span style="color: #569CD6;">open</span>(<span style="color: #CE9178;">'data.txt'</span>, <span style="color: #CE9178;">'r'</span>)
+    data = f.read()
+    <span style="color: #6A9955;"># Forgot to close! File handle stays open</span>
+    <span style="color: #DCDCAA;">return</span> data
+
+<span style="color: #6A9955;"># FIX: Use 'with' statement</span>
+<span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">read_file_fixed</span>():
+    <span style="color: #DCDCAA;">with</span> <span style="color: #569CD6;">open</span>(<span style="color: #CE9178;">'data.txt'</span>, <span style="color: #CE9178;">'r'</span>) <span style="color: #DCDCAA;">as</span> f:
+        <span style="color: #DCDCAA;">return</span> f.read()  <span style="color: #6A9955;"># Auto-closed even if exception</span>
+
+
+<span style="color: #6A9955;"># ========== 5. DETECTING MEMORY LEAKS ==========</span>
+<span style="color: #DCDCAA;">import</span> tracemalloc
+<span style="color: #DCDCAA;">import</span> objgraph
+
+<span style="color: #6A9955;"># Start tracing</span>
+tracemalloc.start()
+
+<span style="color: #6A9955;"># Take snapshot</span>
+snapshot1 = tracemalloc.take_snapshot()
+
+<span style="color: #6A9955;"># ... run your code ...</span>
+
+snapshot2 = tracemalloc.take_snapshot()
+top_stats = snapshot2.compare_to(snapshot1, <span style="color: #CE9178;">'lineno'</span>)
+
+<span style="color: #6A9955;"># Show top memory users</span>
+<span style="color: #DCDCAA;">for</span> stat <span style="color: #DCDCAA;">in</span> top_stats[:<span style="color: #B5CEA8;">10</span>]:
+    <span style="color: #569CD6;">print</span>(stat)
+
+<span style="color: #6A9955;"># Count objects of a type</span>
+objgraph.count(<span style="color: #CE9178;">'list'</span>)
+
+<span style="color: #6A9955;"># Show reference graph</span>
+objgraph.show_refs([my_object], filename=<span style="color: #CE9178;">'refs.png'</span>)
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-title">
+                        <span>🛡️</span>
+                        <span>How Python Prevents Memory Leaks</span>
+                    </div>
+                    <p><strong>Reference Counting:</strong> Each object keeps count of references. When count hits 0, memory is freed immediately.</p>
+                    <p><strong>Garbage Collection:</strong> Detects and cleans circular references that reference counting misses.</p>
+                    <p><strong>Generational GC:</strong> Python uses 3 generations - new objects checked more frequently, old objects less often.</p>
+                </div>
+
+                <div class="warning-box">
+                    ⚠️ <strong>Warning:</strong> Memory leaks in long-running applications (servers, GUIs) can crash your program when memory runs out! Always profile memory usage.
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== TOPIC 5: OPTIMIZATION ========== -->
+        <div class="topic-section" id="optimization">
+            <div class="content-card">
+                <div class="card-title">
+                    <span class="icon">⚡</span>
+                    <span>Memory Optimization Techniques</span>
+                </div>
+
+                <div class="complexity-grid">
+                    <div class="complexity-card">
+                        <h3>1. Use Generators</h3>
+                        <div class="big-o">vs Lists</div>
+                        <div class="example">
+<span style="color: #6A9955;"># BAD - creates entire list</span>
+<span style="color: #569CD6;">sum</span>([i <span style="color: #DCDCAA;">for</span> i <span style="color: #DCDCAA;">in</span> <span style="color: #569CD6;">range</span>(<span style="color: #B5CEA8;">1000000</span>)])
+
+<span style="color: #6A9955;"># GOOD - generator (1 item at a time)</span>
+<span style="color: #569CD6;">sum</span>(i <span style="color: #DCDCAA;">for</span> i <span style="color: #DCDCAA;">in</span> <span style="color: #569CD6;">range</span>(<span style="color: #B5CEA8;">1000000</span>))
+                        </div>
+                    </div>
+
+                    <div class="complexity-card">
+                        <h3>2. String Concatenation</h3>
+                        <div class="big-o">join() vs +</div>
+                        <div class="example">
+<span style="color: #6A9955;"># BAD - creates new string each time</span>
+s = <span style="color: #CE9178;">""</span>
+<span style="color: #DCDCAA;">for</span> x <span style="color: #DCDCAA;">in</span> data:
+    s += x  <span style="color: #6A9955;"># O(n²) time, O(n) memory each time</span>
+
+<span style="color: #6A9955;"># GOOD - list then join</span>
+s = <span style="color: #CE9178;">""</span>.<span style="color: #569CD6;">join</span>(data)  <span style="color: #6A9955;"># O(n) time, 1 final string</span>
+                        </div>
+                    </div>
+
+                    <div class="complexity-card">
+                        <h3>3. __slots__ in Classes</h3>
+                        <div class="big-o">Save memory</div>
+                        <div class="example">
+<span style="color: #DCDCAA;">class</span> <span style="color: #569CD6;">Point</span>:
+    __slots__ = [<span style="color: #CE9178;">'x'</span>, <span style="color: #CE9178;">'y'</span>]  <span style="color: #6A9955;"># No __dict__</span>
+    <span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">__init__</span>(self, x, y):
+        self.x = x
+        self.y = y
+
+<span style="color: #6A9955;"># Without __slots__: ~56 bytes per instance</span>
+<span style="color: #6A9955;"># With __slots__: ~32 bytes per instance</span>
+                        </div>
+                    </div>
+
+                    <div class="complexity-card">
+                        <h3>4. array vs list</h3>
+                        <div class="big-o">typed arrays</div>
+                        <div class="example">
+<span style="color: #DCDCAA;">from</span> array <span style="color: #DCDCAA;">import</span> array
+
+<span style="color: #6A9955;"># List of 1M ints: ~28 MB</span>
+list_ints = [<span style="color: #B5CEA8;">0</span>] * <span style="color: #B5CEA8;">1000000</span>
+
+<span style="color: #6A9955;"># Array of 1M ints: ~8 MB</span>
+array_ints = array(<span style="color: #CE9178;">'i'</span>, [<span style="color: #B5CEA8;">0</span>]) * <span style="color: #B5CEA8;">1000000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-title">🐍 Python - Memory Optimization Examples</div>
+                    <div class="python-code">
+<span style="color: #6A9955;"># ========== 1. GENERATORS vs LISTS ==========</span>
+<span style="color: #DCDCAA;">import</span> sys
+
+<span style="color: #6A9955;"># List comprehension - creates full list</span>
+list_comp = [x**<span style="color: #B5CEA8;">2</span> <span style="color: #DCDCAA;">for</span> x <span style="color: #DCDCAA;">in</span> <span style="color: #569CD6;">range</span>(<span style="color: #B5CEA8;">1000</span>)]
+<span style="color: #569CD6;">print</span>(<span style="color: #DCDCAA;">f</span><span style="color: #CE9178;">"List size: {sys.getsizeof(list_comp)} bytes"</span>)
+
+<span style="color: #6A9955;"># Generator expression - yields one at a time</span>
+gen_exp = (x**<span style="color: #B5CEA8;">2</span> <span style="color: #DCDCAA;">for</span> x <span style="color: #DCDCAA;">in</span> <span style="color: #569CD6;">range</span>(<span style="color: #B5CEA8;">1000</span>))
+<span style="color: #569CD6;">print</span>(<span style="color: #DCDCAA;">f</span><span style="color: #CE9178;">"Generator size: {sys.getsizeof(gen_exp)} bytes"</span>)
+
+
+<span style="color: #6A9955;"># ========== 2. SLOTS DEMO ==========</span>
+<span style="color: #DCDCAA;">class</span> <span style="color: #569CD6;">RegularPoint</span>:
+    <span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">__init__</span>(self, x, y):
+        self.x = x
+        self.y = y
+
+<span style="color: #DCDCAA;">class</span> <span style="color: #569CD6;">SlotPoint</span>:
+    __slots__ = [<span style="color: #CE9178;">'x'</span>, <span style="color: #CE9178;">'y'</span>]
+    <span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">__init__</span>(self, x, y):
+        self.x = x
+        self.y = y
+
+<span style="color: #6A9955;"># Compare memory usage</span>
+<span style="color: #DCDCAA;">import</span> pympler.asizeof <span style="color: #DCDCAA;">as</span> asizeof
+
+regular = RegularPoint(<span style="color: #B5CEA8;">1</span>, <span style="color: #B5CEA8;">2</span>)
+slot = SlotPoint(<span style="color: #B5CEA8;">1</span>, <span style="color: #B5CEA8;">2</span>)
+
+<span style="color: #569CD6;">print</span>(<span style="color: #DCDCAA;">f</span><span style="color: #CE9178;">"Regular class: {asizeof.asizeof(regular)} bytes"</span>)
+<span style="color: #569CD6;">print</span>(<span style="color: #DCDCAA;">f</span><span style="color: #CE9178;">"Slot class: {asizeof.asizeof(slot)} bytes"</span>)
+
+
+<span style="color: #6A9955;"># ========== 3. DELETING UNUSED DATA ==========</span>
+<span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">process_large_file</span>():
+    <span style="color: #6A9955;"># Better - process line by line</span>
+    <span style="color: #DCDCAA;">with</span> <span style="color: #569CD6;">open</span>(<span style="color: #CE9178;">'huge_file.txt'</span>) <span style="color: #DCDCAA;">as</span> f:
+        <span style="color: #DCDCAA;">for</span> line <span style="color: #DCDCAA;">in</span> f:  <span style="color: #6A9955;"># One line at a time</span>
+            process(line)  <span style="color: #6A9955;"># Memory efficient</span>
+
+
+<span style="color: #6A9955;"># ========== 4. WEAK REFERENCES ==========</span>
+<span style="color: #DCDCAA;">import</span> weakref
+
+<span style="color: #DCDCAA;">class</span> <span style="color: #569CD6;">Cache</span>:
+    <span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">__init__</span>(self):
+        self._cache = weakref.WeakValueDictionary()
+    
+    <span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">get</span>(self, key):
+        <span style="color: #DCDCAA;">return</span> self._cache.get(key)
+    
+    <span style="color: #DCDCAA;">def</span> <span style="color: #569CD6;">set</span>(self, key, value):
+        self._cache[key] = value  <span style="color: #6A9955;"># Doesn't prevent garbage collection</span>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    💡 <strong>Memory Optimization Checklist:</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>✓ Use generators for large sequences</li>
+                        <li>✓ Use join() for string concatenation</li>
+                        <li>✓ Use __slots__ for many class instances</li>
+                        <li>✓ Use array module for numeric data</li>
+                        <li>✓ Delete large data when done</li>
+                        <li>✓ Use weak references for caches</li>
+                        <li>✓ Profile before optimizing!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== TOPIC 6: ADVANCED CONCEPTS ========== -->
+        <div class="topic-section" id="advanced">
+            <div class="content-card">
+                <div class="card-title">
+                    <span class="icon">🔬</span>
+                    <span>Advanced Memory Concepts</span>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-title">
+                        <span>🧠</span>
+                        <span>Memory Management Internals</span>
+                    </div>
+                    
+                    <h4>1. Memory Pools (Arenas)</h4>
+                    <p>Python uses memory pools for small objects (<256 bytes) to reduce fragmentation and allocation overhead.</p>
+                    
+                    <div class="python-code">
+<span style="color: #6A9955;"># Small integers are cached (-5 to 256)</span>
+a = <span style="color: #B5CEA8;">5</span>
+b = <span style="color: #B5CEA8;">5</span>
+<span style="color: #569CD6;">print</span>(a <span style="color: #DCDCAA;">is</span> b)  <span style="color: #6A9955;"># True - same object!</span>
+
+c = <span style="color: #B5CEA8;">1000</span>
+d = <span style="color: #B5CEA8;">1000</span>
+<span style="color: #569CD6;">print</span>(c <span style="color: #DCDCAA;">is</span> d)  <span style="color: #6A9955;"># False - different objects!</span>
+                    </div>
+
+                    <h4>2. Memory Fragmentation</h4>
+                    <p>When objects are allocated and freed, memory becomes fragmented - free space scattered in small chunks.</p>
+
+                    <h4>3. Copy-on-Write</h4>
+                    <p>When forking processes, memory is shared until one process modifies it - then a copy is made.</p>
+
+                    <h4>4. Memory Mapping</h4>
+                    <div class="python-code">
+<span style="color: #DCDCAA;">import</span> mmap
+
+<span style="color: #6A9955;"># Map file to memory (efficient for large files)</span>
+<span style="color: #DCDCAA;">with</span> <span style="color: #569CD6;">open</span>(<span style="color: #CE9178;">'large_file.bin'</span>, <span style="color: #CE9178;">'r+b'</span>) <span style="color: #DCDCAA;">as</span> f:
+    <span style="color: #DCDCAA;">with</span> mmap.mmap(f.fileno(), <span style="color: #B5CEA8;">0</span>) <span style="color: #DCDCAA;">as</span> mm:
+        <span style="color: #6A9955;"># Access file as if it's in memory</span>
+        <span style="color: #569CD6;">print</span>(mm[<span style="color: #B5CEA8;">0</span>:<span style="color: #B5CEA8;">10</span>])  <span style="color: #6A9955;"># Read first 10 bytes</span>
+        mm[<span style="color: #B5CEA8;">0</span>] = <span style="color: #B5CEA8;">65</span>       <span style="color: #6A9955;"># Modify file directly</span>
+                    </div>
+
+                    <h4>5. Virtual Memory</h4>
+                    <p>Each process sees a virtual address space. The OS maps it to physical RAM as needed.</p>
+
+                    <h4>6. Cache Hierarchy</h4>
+                    <p>L1, L2, L3 caches - why contiguous memory access (arrays) is faster than linked lists!</p>
+                </div>
+
+                <div class="complexity-grid">
+                    <div class="complexity-card">
+                        <h3>Memory Pool</h3>
+                        <div class="big-o">arenas</div>
+                        <p>Pre-allocated blocks for small objects</p>
+                    </div>
+                    <div class="complexity-card">
+                        <h3>Page Size</h3>
+                        <div class="big-o">4KB</div>
+                        <p>Smallest unit of memory the OS manages</p>
+                    </div>
+                    <div class="complexity-card">
+                        <h3>Cache Line</h3>
+                        <div class="big-o">64 bytes</div>
+                        <p>Unit of data transferred to CPU cache</p>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    ⚠️ <strong>Performance Impact:</strong> Understanding memory layout can make your code 10-100x faster! Arrays (sequential) are cache-friendly, linked lists (scattered) cause cache misses.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <h3>💾 Memory & Space Complexity - Complete Mastery</h3>
+        <p style="margin: 20px;">✨ Memory Basics • Stack vs Heap • Space Complexity • Memory Leaks • Optimization • Advanced ✨</p>
+        <div>
+            <a href="index.html">🏠 Home</a>
+            <a href="python-main.html">🐍 Python</a>
+            <a href="oop-basics.html">🏛️ OOP</a>
+            <a href="dsa-fundamentals.html">🏗️ DSA</a>
+            <a href="memory-space.html">💾 Memory</a>
+            <a href="programs.html">📝 Programs</a>
+            <a href="maths.html">🧮 Maths</a>
+        </div>
+        <p style="margin-top: 30px;">🌟 From basics to advanced - master memory management like a pro! 🌟</p>
+    </footer>
+
+    <div id="messageContainer"></div>
+
+    <script>
+        // Message display
+        function showMessage(text) {
+            const container = document.getElementById('messageContainer');
+            const msg = document.createElement('div');
+            msg.className = 'message-box';
+            msg.textContent = text;
+            container.appendChild(msg);
+            setTimeout(() => msg.remove(), 3000);
+        }
+
+        // Topic switching
+        function showTopic(topicId) {
+            // Hide all topics
+            document.querySelectorAll('.topic-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected topic
+            document.getElementById(topicId).classList.add('active');
+            
+            // Update button states
+            document.querySelectorAll('.topic-nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            showMessage(`📚 Showing: ${event.target.textContent}`);
+        }
+
+        // Stack simulation
+        let stackDepth = 3;
+        
+        function simulateFunctionCall() {
+            const stack = document.querySelector('.stack-visual');
+            const newFrame = document.createElement('div');
+            stackDepth++;
+            newFrame.className = 'stack-frame';
+            newFrame.innerHTML = `<strong>func${stackDepth}()</strong><br>local_var = ${stackDepth * 10}<br><small>new frame</small>`;
+            stack.insertBefore(newFrame, stack.firstChild);
+            showMessage(`📞 Function called - new stack frame added (depth ${stackDepth})`);
+        }
+
+        function simulateReturn() {
+            const stack = document.querySelector('.stack-visual');
+            if (stack.children.length > 0) {
+                stack.removeChild(stack.firstChild);
+                stackDepth--;
+                showMessage(`↩️ Function returned - stack frame popped (depth ${stackDepth})`);
+            } else {
+                showMessage('❌ Stack is empty!');
+            }
+        }
+
+        function simulateHeapAlloc() {
+            const heap = document.querySelector('.heap-visual');
+            const newObj = document.createElement('div');
+            newObj.className = 'heap-object';
+            const types = ['📊 Array', '📝 String', '🔢 Number', '🎯 Object'];
+            const values = ['[1,2,3]', '"Hello"', '100', 'Person(name)'];
+            const random = Math.floor(Math.random() * types.length);
+            newObj.innerHTML = `${types[random]}<br>${values[random]}<br><small>new</small>`;
+            heap.appendChild(newObj);
+            showMessage(`🎯 Created new ${types[random]} object on heap`);
+        }
+
+        function simulateStackOverflow() {
+            showMessage('⚠️ Stack Overflow! Too many nested function calls!');
+        }
+
+        // Memory leak simulation
+        function createLeak() {
+            const leaks = document.querySelectorAll('.leak-object.unreachable');
+            leaks.forEach(leak => {
+                leak.style.opacity = '0.3';
+            });
+            showMessage('⚠️ Objects without references - memory leaked!');
+        }
+
+        function runGC() {
+            const leaks = document.querySelectorAll('.leak-object.unreachable');
+            leaks.forEach(leak => {
+                leak.style.display = 'none';
+            });
+            showMessage('🧹 Garbage collector freed unreachable memory!');
+        }
+
+        function createCircularRef() {
+            const visual = document.getElementById('leakVisual');
+            const objA = document.createElement('div');
+            objA.className = 'leak-object';
+            objA.innerHTML = '🔄 Object A<br><small>points to B</small>';
+            
+            const objB = document.createElement('div');
+            objB.className = 'leak-object';
+            objB.innerHTML = '🔄 Object B<br><small>points to A</small>';
+            
+            visual.appendChild(objA);
+            visual.appendChild(objB);
+            showMessage('🔄 Circular reference created - Python GC will handle it');
+        }
+
+        // Initialize
+        showMessage('👋 Welcome! Master memory management from basics to advanced!');
+    </script>
+</body>
+</html>

@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematics for Programming - Complete Guide | Code with Karishma</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #2C3E50;
+        }
+
+        /* ========== MAIN NAVIGATION ========== */
+        .main-nav {
+            background: white;
+            padding: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid #FFD93D;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FF6B6B, #4ECDC4);
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-item {
+            padding: 10px 18px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            font-size: 0.95rem;
+        }
+
+        .nav-item:hover { transform: translateY(-2px); }
+        .nav-item.python { background: #4ECDC4; color: white; }
+        .nav-item.oop { background: #9B59B6; color: white; }
+        .nav-item.dsa { background: #FF6B6B; color: white; }
+        .nav-item.memory { background: #3498db; color: white; }
+        .nav-item.programs { background: #F39C12; color: white; }
+        .nav-item.maths { background: #2C3E50; color: white; }
+        .nav-item.active { border: 4px solid #FFD93D; transform: scale(1.05); }
+
+        /* ========== PAGE HEADER ========== */
+        .page-header {
+            background: linear-gradient(135deg, #2C3E50 0%, #3498db 100%);
+            color: white;
+            text-align: center;
+            padding: 2.5rem;
+            border-bottom: 5px solid #FFD93D;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 4px 4px 0 #1F618D;
+        }
+
+        .page-header p {
+            font-size: 1.4rem;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 40px;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        /* ========== TOPIC TABS ========== */
+        .topic-tabs {
+            max-width: 1200px;
+            margin: 30px auto;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 0 20px;
+        }
+
+        .topic-tab {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+            color: #2C3E50;
+            border: 3px solid #2C3E50;
+        }
+
+        .topic-tab:hover {
+            background: #2C3E50;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .topic-tab.active {
+            background: #2C3E50;
+            color: white;
+            box-shadow: 0 5px 0 #1F618D;
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .topic-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .topic-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: white;
+            margin: 40px 0 20px;
+            text-shadow: 3px 3px 0 #2C3E50;
+            text-align: center;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        /* Concept Card */
+        .concept-card {
+            background: white;
+            border-radius: 50px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border: 5px solid #2C3E50;
+            transition: all 0.3s;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 4px dashed #FFD93D;
+            padding-bottom: 15px;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            background: #F0F7FF;
+            width: 80px;
+            height: 80px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #2C3E50;
+        }
+
+        .card-header h3 {
+            font-size: 2rem;
+            color: #2C3E50;
+            flex: 1;
+        }
+
+        /* Formula Box */
+        .formula-box {
+            background: #2C3E50;
+            border-radius: 30px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #FFD93D;
+            text-align: center;
+        }
+
+        .formula-box div {
+            margin: 10px 0;
+            font-size: 1.2rem;
+        }
+
+        .formula-box .big {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #FFD93D;
+        }
+
+        /* Visual Container */
+        .visual-container {
+            background: #F0F7FF;
+            border-radius: 30px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 3px solid #2C3E50;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ========== PERFECTLY ALIGNED COORDINATE GRID ========== */
+        .graph-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .grid-300 {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            background: white;
+            border: 3px solid #2C3E50;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .grid-line-v {
+            position: absolute;
+            width: 1px;
+            height: 100%;
+            background: #e0e0e0;
+            top: 0;
+        }
+
+        .grid-line-h {
+            position: absolute;
+            height: 1px;
+            width: 100%;
+            background: #e0e0e0;
+            left: 0;
+        }
+
+        .grid-line-v:nth-child(1) { left: 50px; }
+        .grid-line-v:nth-child(2) { left: 100px; }
+        .grid-line-v:nth-child(3) { left: 150px; }
+        .grid-line-v:nth-child(4) { left: 200px; }
+        .grid-line-v:nth-child(5) { left: 250px; }
+
+        .grid-line-h:nth-child(6) { top: 50px; }
+        .grid-line-h:nth-child(7) { top: 100px; }
+        .grid-line-h:nth-child(8) { top: 150px; }
+        .grid-line-h:nth-child(9) { top: 200px; }
+        .grid-line-h:nth-child(10) { top: 250px; }
+
+        .x-axis-grid {
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: #2C3E50;
+            top: 150px;
+            left: 0;
+            z-index: 5;
+        }
+
+        .y-axis-grid {
+            position: absolute;
+            width: 3px;
+            height: 100%;
+            background: #2C3E50;
+            left: 150px;
+            top: 0;
+            z-index: 5;
+        }
+
+        .axis-label-x {
+            position: absolute;
+            bottom: -25px;
+            right: 0;
+            font-weight: bold;
+            color: #2C3E50;
+        }
+
+        .axis-label-y {
+            position: absolute;
+            top: 0;
+            left: -25px;
+            font-weight: bold;
+            color: #2C3E50;
+        }
+
+        .grid-point {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #FF6B6B;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px #FF6B6B;
+            z-index: 20;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .grid-point:hover {
+            transform: translate(-50%, -50%) scale(1.5);
+            background: #4ECDC4;
+            box-shadow: 0 0 0 2px #4ECDC4;
+        }
+
+        .point-label {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2C3E50;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+
+        .grid-point:hover .point-label {
+            opacity: 1;
+        }
+
+        /* ========== PERFECT NUMBER LINE ========== */
+        .number-line-container {
+            width: 100%;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 30px;
+        }
+
+        .number-line-300 {
+            position: relative;
+            height: 80px;
+            width: 300px;
+            margin: 30px auto;
+            border-top: 4px solid #2C3E50;
+        }
+
+        .tick {
+            position: absolute;
+            width: 4px;
+            height: 20px;
+            background: #2C3E50;
+            top: -20px;
+            transform: translateX(-50%);
+        }
+
+        .tick-label {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: bold;
+            color: #2C3E50;
+        }
+
+        .number-point {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #FF6B6B;
+            border-radius: 50%;
+            top: -30px;
+            transform: translateX(-50%);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #FF6B6B;
+            animation: pulse 1s infinite;
+        }
+
+        .number-point::after {
+            content: attr(data-value);
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: bold;
+            color: #FF6B6B;
+            white-space: nowrap;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.2); }
+        }
+
+        /* ========== PERFECT SET DIAGRAM ========== */
+        .sets-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .set-circle-150 {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid #3498db;
+            background: rgba(52, 152, 219, 0.05);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 30px;
+        }
+
+        .set-circle-150::before {
+            content: attr(data-label);
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: bold;
+            color: #3498db;
+            font-size: 1.2rem;
+        }
+
+        .set-circle-150:last-child {
+            border-color: #FF6B6B;
+        }
+
+        .set-circle-150:last-child::before {
+            color: #FF6B6B;
+        }
+
+        .set-element-circle {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #3498db;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 0 #1F618D;
+        }
+
+        .set-circle-150:last-child .set-element-circle {
+            background: #FF6B6B;
+            box-shadow: 0 4px 0 #C0392B;
+        }
+
+        /* ========== PERFECT COIN & DICE ========== */
+        .probability-demo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .coin-120 {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #FFD93D;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            border: 5px solid #2C3E50;
+            cursor: pointer;
+            box-shadow: 0 10px 0 #C49B1F;
+            transition: all 0.3s;
+        }
+
+        .coin-120:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 0 #C49B1F;
+        }
+
+        .coin-120.flipping {
+            animation: flip-coin 0.6s ease;
+        }
+
+        @keyframes flip-coin {
+            0% { transform: rotateY(0deg); }
+            50% { transform: rotateY(180deg); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        .dice-100 {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 20px;
+            border: 5px solid #2C3E50;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 8px;
+            padding: 10px;
+            cursor: pointer;
+            box-shadow: 0 10px 0 #95A5A6;
+            transition: all 0.3s;
+        }
+
+        .dice-100:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 0 #95A5A6;
+        }
+
+        .dot-circle {
+            border-radius: 50%;
+            background: transparent;
+            width: 100%;
+            height: 100%;
+            transition: background 0.2s;
+        }
+
+        .dot-circle.active {
+            background: #2C3E50;
+        }
+
+        .probability-output {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 40px;
+            border: 3px solid #FFD93D;
+            width: 100%;
+        }
+
+        /* ========== BITWISE OPERATIONS VISUAL ========== */
+        .bits-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .bit-box {
+            width: 50px;
+            height: 60px;
+            background: #34495E;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            border: 3px solid #FFD93D;
+        }
+
+        .bit-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .bit-position {
+            font-size: 0.8rem;
+            background: #FFD93D;
+            color: #2C3E50;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-top: 5px;
+        }
+
+        .bit-operation {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .bit-operator {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #FF6B6B;
+        }
+
+        /* ========== TRIGONOMETRY VISUAL ========== */
+        .unit-circle {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 4px solid #2C3E50;
+            margin: 20px auto;
+            background: white;
+        }
+
+        .circle-center {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #FF6B6B;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .radius-line {
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background: #4ECDC4;
+            top: 50%;
+            left: 50%;
+            transform-origin: left center;
+            transform: rotate(45deg);
+        }
+
+        .angle-label {
+            position: absolute;
+            top: 30%;
+            right: 30%;
+            font-weight: bold;
+            color: #4ECDC4;
+        }
+
+        /* ========== MATRICES VISUAL ========== */
+        .matrix {
+            display: inline-grid;
+            grid-template-columns: repeat(3, 60px);
+            gap: 5px;
+            background: #2C3E50;
+            padding: 20px;
+            border-radius: 20px;
+            margin: 10px;
+        }
+
+        .matrix-cell {
+            background: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        /* ========== SEQUENCES VISUAL ========== */
+        .sequence-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .sequence-term {
+            background: #4ECDC4;
+            color: white;
+            padding: 15px;
+            border-radius: 20px;
+            min-width: 60px;
+            text-align: center;
+            font-weight: bold;
+            border: 3px solid white;
+            box-shadow: 0 5px 0 #2C9A8F;
+        }
+
+        .sequence-dots {
+            font-size: 2rem;
+            color: #2C3E50;
+            align-self: center;
+        }
+
+        /* ========== CODE SECTION ========== */
+        .code-section {
+            background: #2C3E50;
+            border-radius: 30px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .code-title {
+            color: #FFD93D;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .python-code {
+            background: #1E2B3A;
+            padding: 20px;
+            border-radius: 20px;
+            color: #A8E6CF;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        .python-code .comment { color: #6A9955; }
+        .python-code .keyword { color: #569CD6; font-weight: bold; }
+        .python-code .string { color: #CE9178; }
+        .python-code .function { color: #DCDCAA; }
+        .python-code .number { color: #B5CEA8; }
+
+        /* ========== TRY IT YOURSELF ========== */
+        .tryit-box {
+            background: #4ECDC4;
+            border-radius: 30px;
+            padding: 25px;
+            margin: 20px 0;
+            color: white;
+        }
+
+        .tryit-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .tryit-input {
+            flex: 1;
+            min-width: 100px;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 30px;
+            border: 3px solid white;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .tryit-input:focus {
+            border-color: #2C3E50;
+        }
+
+        .tryit-result {
+            background: white;
+            color: #2C3E50;
+            padding: 20px;
+            border-radius: 30px;
+            margin-top: 20px;
+            font-weight: bold;
+            line-height: 1.8;
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #2C3E50;
+            color: white;
+            border: 3px solid white;
+            box-shadow: 0 5px 0 #1F618D;
+        }
+
+        .btn:hover { transform: translateY(-2px); }
+        .btn:active { transform: translateY(3px); box-shadow: none; }
+
+        .btn-secondary {
+            background: #3498db;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        /* ========== MESSAGE ========== */
+        .message-box {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 8px 0 #2C3E50;
+            border: 4px solid #2C3E50;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+            max-width: 350px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: linear-gradient(135deg, #2C3E50 0%, #3498db 100%);
+            color: white;
+            text-align: center;
+            padding: 50px;
+            margin-top: 80px;
+            border-top: 8px solid #FFD93D;
+        }
+
+        .footer a {
+            color: #FFD93D;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            background: rgba(255,255,255,0.1);
+            display: inline-block;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+
+        .footer a:hover {
+            background: #FFD93D;
+            color: #2C3E50;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .sets-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== MAIN NAVIGATION ========== -->
+   <div class="nav-bar">
+    <div class="nav-links">
+        <a href="index.html" class="home-link">🏠 Home</a>
+        <div class="nav-menu">
+            <a href="python-main.html" class="nav-menu-item python">🐍 Python Basics (6-8)</a>
+            <a href="python-adv1.html" class="nav-menu-item python-adv1">🚀 Python Adv 1 (9-10)</a>
+            <a href="python-adv2.html" class="nav-menu-item python-adv2">💫 Python Adv 2 (11-12)</a>
+            <a href="dsa-fundamentals.html" class="nav-menu-item dsa">🏗️ DSA (6-12)</a>
+            <a href="oop-basics.html" class="nav-menu-item oop">🏛️ OOP Basics (9-10)</a>
+            <a href="oop-advanced.html" class="nav-menu-item oop-adv">🚀 OOP Adv (11-12)</a>
+            <a href="memory-space.html" class="nav-menu-item memory">💾 Memory & Space</a>
+            <a href="programs.html" class="nav-menu-item programs">📝 Programs</a>
+            <a href="maths.html" class="nav-menu-item maths">🧮 Maths</a>
+            <a href="iot-robotics.html" class="nav-menu-item iot">🤖 IoT & Robotics</a>
+            <a href="careers.html" class="nav-menu-item careers">🎯 Careers</a>
+        </div>
+    </div>
+</div>
+
+    <!-- ========== PAGE HEADER ========== -->
+    <header class="page-header">
+        <h1>🧮 Mathematics for Programming</h1>
+        <p>✨ Essential Math Concepts Every Programmer Needs ✨</p>
+    </header>
+
+    <!-- ========== TOPIC TABS ========== -->
+    <div class="topic-tabs">
+        <button class="topic-tab active" onclick="showTopic('basics')">📚 Number Basics</button>
+        <button class="topic-tab" onclick="showTopic('number-theory')">🔬 Number Theory</button>
+        <button class="topic-tab" onclick="showTopic('sets')">🎯 Sets & Logic</button>
+        <button class="topic-tab" onclick="showTopic('probability')">🎲 Probability</button>
+        <button class="topic-tab" onclick="showTopic('geometry')">📐 Geometry</button>
+        <button class="topic-tab" onclick="showTopic('advanced')">🚀 Advanced</button>
+    </div>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="container">
+        
+        <!-- ========== BASICS SECTION ========== -->
+        <div class="topic-section active" id="basics">
+            <h2 class="section-title">📚 Number Basics</h2>
+            <div class="cards-grid">
+                
+                <!-- Number Systems -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔢</div>
+                        <h3>Number Systems</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div class="number-line-container">
+                            <div class="number-line-300">
+                                <div class="tick" style="left: 10%"></div>
+                                <div class="tick" style="left: 30%"></div>
+                                <div class="tick" style="left: 50%"></div>
+                                <div class="tick" style="left: 70%"></div>
+                                <div class="tick" style="left: 90%"></div>
+                                
+                                <div class="tick-label" style="left: 10%">-2</div>
+                                <div class="tick-label" style="left: 30%">-1</div>
+                                <div class="tick-label" style="left: 50%">0</div>
+                                <div class="tick-label" style="left: 70%">1</div>
+                                <div class="tick-label" style="left: 90%">2</div>
+                                
+                                <div class="number-point" style="left: 80%" data-value="1.5"></div>
+                            </div>
+                            <div style="display: flex; justify-content: space-around; margin-top: 30px; font-size: 1.1rem;">
+                                <span>ℕ: 1,2,3...</span>
+                                <span>ℤ: -2,-1,0,1...</span>
+                                <span>ℝ: π, √2</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Python Code</div>
+                        <div class="python-code">
+<span class="comment"># Check number types</span>
+x = <span class="number">42</span>
+<span class="function">print</span>(<span class="string">f"Type: {type(x)}"</span>)  <span class="comment"># &lt;class 'int'&gt;</span>
+
+y = <span class="number">3.14</span>
+<span class="function">print</span>(<span class="string">f"Is integer? {y.is_integer()}"</span>)  <span class="comment"># False</span>
+
+<span class="keyword">from</span> fractions <span class="keyword">import</span> Fraction
+f = Fraction(<span class="number">22</span>, <span class="number">7</span>)  <span class="comment"># 22/7</span>
+<span class="function">print</span>(<span class="string">f"Fraction: {f}"</span>)
+                        </div>
+                    </div>
+
+                    <div class="tips-box" style="background: #FFF3CD; border-radius: 25px; padding: 20px; margin: 20px 0; border-left: 8px solid #FFD93D;">
+                        <div class="tips-title" style="color: #856404; font-size: 1.2rem; margin-bottom: 10px;">💡 Programming Tips</div>
+                        <div class="tip-item">✅ Use int for counting, float for measurements</div>
+                        <div class="tip-item">✅ Be careful with float precision!</div>
+                        <div class="tip-item">✅ Use Decimal for money calculations</div>
+                    </div>
+                </div>
+
+                <!-- Order of Operations -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">📋</div>
+                        <h3>Order of Operations</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div style="text-align: center; font-size: 2rem; margin: 20px 0;">
+                            <div>3 + 4 × 2 = <span style="color: #FF6B6B;">11</span></div>
+                            <div style="font-size: 1.5rem; color: #666;">(not 14!)</div>
+                            <div style="margin-top: 20px;">(3 + 4) × 2 = <span style="color: #4ECDC4;">14</span></div>
+                        </div>
+                        <div style="background: #2C3E50; color: #FFD93D; padding: 15px; border-radius: 20px; text-align: center; font-size: 1.5rem;">
+                            PEMDAS
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Python Code</div>
+                        <div class="python-code">
+<span class="comment"># Python follows PEMDAS</span>
+result1 = <span class="number">3</span> + <span class="number">4</span> * <span class="number">2</span>    <span class="comment"># 11 (multiplication first)</span>
+result2 = (<span class="number">3</span> + <span class="number">4</span>) * <span class="number">2</span>  <span class="comment"># 14 (parentheses first)</span>
+
+<span class="comment"># Use parentheses for clarity</span>
+<span class="function">print</span>(<span class="string">f"2**3**2 = {2**3**2}"</span>)  <span class="comment"># 512 (right-associative)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Divisibility Rules -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">✅</div>
+                        <h3>Divisibility Rules</h3>
+                    </div>
+
+                    <div class="formula-box">
+                        <div>By 2: Last digit even</div>
+                        <div>By 3: Sum of digits divisible by 3</div>
+                        <div>By 5: Last digit 0 or 5</div>
+                        <div>By 9: Sum of digits divisible by 9</div>
+                        <div>By 11: Alternating sum divisible by 11</div>
+                    </div>
+
+                    <div class="tryit-box">
+                        <div class="tryit-title">🎮 Check Divisibility</div>
+                        <div class="input-row">
+                            <input type="number" class="tryit-input" id="divNum" placeholder="Enter number" value="12345">
+                            <input type="number" class="tryit-input" id="divBy" placeholder="Divide by" value="3">
+                        </div>
+                        <button class="btn" onclick="checkDivisible()">Check</button>
+                        <div class="tryit-result" id="divResult">Click Check to see result</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== NUMBER THEORY SECTION ========== -->
+        <div class="topic-section" id="number-theory">
+            <h2 class="section-title">🔬 Number Theory</h2>
+            <div class="cards-grid">
+                
+                <!-- Prime Numbers -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔢</div>
+                        <h3>Prime Numbers</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+                            <span style="background: #FF6B6B; color: white; padding: 10px 15px; border-radius: 30px;">2</span>
+                            <span style="background: #FF6B6B; color: white; padding: 10px 15px; border-radius: 30px;">3</span>
+                            <span style="background: #FF6B6B; color: white; padding: 10px 15px; border-radius: 30px;">5</span>
+                            <span style="background: #FF6B6B; color: white; padding: 10px 15px; border-radius: 30px;">7</span>
+                            <span style="background: #FF6B6B; color: white; padding: 10px 15px; border-radius: 30px;">11</span>
+                            <span style="background: #FF6B6B; color: white; padding: 10px 15px; border-radius: 30px;">13</span>
+                            <span style="background: #FF6B6B; color: white; padding: 10px 15px; border-radius: 30px;">17</span>
+                            <span style="background: #FF6B6B; color: white; padding: 10px 15px; border-radius: 30px;">19</span>
+                            <span style="background: #FF6B6B; color: white; padding: 10px 15px; border-radius: 30px;">23</span>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Prime Checker - 3 Methods</div>
+                        <div class="python-code">
+<span class="comment"># Method 1: Simple (check all divisors)</span>
+<span class="keyword">def</span> <span class="function">is_prime_simple</span>(n):
+    <span class="keyword">if</span> n < <span class="number">2</span>:
+        <span class="keyword">return</span> <span class="keyword">False</span>
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">2</span>, n):
+        <span class="keyword">if</span> n % i == <span class="number">0</span>:
+            <span class="keyword">return</span> <span class="keyword">False</span>
+    <span class="keyword">return</span> <span class="keyword">True</span>
+
+<span class="comment"># Method 2: Optimized (check up to √n)</span>
+<span class="keyword">def</span> <span class="function">is_prime</span>(n):
+    <span class="keyword">if</span> n < <span class="number">2</span>:
+        <span class="keyword">return</span> <span class="keyword">False</span>
+    <span class="keyword">if</span> n == <span class="number">2</span>:
+        <span class="keyword">return</span> <span class="keyword">True</span>
+    <span class="keyword">if</span> n % <span class="number">2</span> == <span class="number">0</span>:
+        <span class="keyword">return</span> <span class="keyword">False</span>
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">3</span>, <span class="function">int</span>(n**<span class="number">0.5</span>) + <span class="number">1</span>, <span class="number">2</span>):
+        <span class="keyword">if</span> n % i == <span class="number">0</span>:
+            <span class="keyword">return</span> <span class="keyword">False</span>
+    <span class="keyword">return</span> <span class="keyword">True</span>
+
+<span class="comment"># Method 3: Sieve of Eratosthenes (find all primes up to n)</span>
+<span class="keyword">def</span> <span class="function">sieve</span>(n):
+    primes = [<span class="keyword">True</span>] * (n + <span class="number">1</span>)
+    primes[<span class="number">0</span>] = primes[<span class="number">1</span>] = <span class="keyword">False</span>
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="number">2</span>, <span class="function">int</span>(n**<span class="number">0.5</span>) + <span class="number">1</span>):
+        <span class="keyword">if</span> primes[i]:
+            <span class="keyword">for</span> j <span class="keyword">in</span> <span class="function">range</span>(i*i, n + <span class="number">1</span>, i):
+                primes[j] = <span class="keyword">False</span>
+    <span class="keyword">return</span> [i <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(n + <span class="number">1</span>) <span class="keyword">if</span> primes[i]]
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GCD and LCM -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">⚡</div>
+                        <h3>GCD & LCM</h3>
+                    </div>
+
+                    <div class="formula-box">
+                        <div class="big">GCD × LCM = a × b</div>
+                        <div>Euclidean Algorithm: GCD(a,b) = GCD(b, a mod b)</div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 GCD - 3 Methods</div>
+                        <div class="python-code">
+<span class="comment"># Method 1: Euclidean Algorithm (iterative)</span>
+<span class="keyword">def</span> <span class="function">gcd_iterative</span>(a, b):
+    <span class="keyword">while</span> b:
+        a, b = b, a % b
+    <span class="keyword">return</span> a
+
+<span class="comment"># Method 2: Recursive</span>
+<span class="keyword">def</span> <span class="function">gcd_recursive</span>(a, b):
+    <span class="keyword">if</span> b == <span class="number">0</span>:
+        <span class="keyword">return</span> a
+    <span class="keyword">return</span> gcd_recursive(b, a % b)
+
+<span class="comment"># Method 3: Using math.gcd (built-in)</span>
+<span class="keyword">import</span> math
+gcd = math.gcd(<span class="number">48</span>, <span class="number">18</span>)  <span class="comment"># 6</span>
+
+<span class="comment"># LCM using GCD</span>
+<span class="keyword">def</span> <span class="function">lcm</span>(a, b):
+    <span class="keyword">return</span> a * b // gcd_iterative(a, b)
+                        </div>
+                    </div>
+
+                    <div class="tryit-box">
+                        <div class="tryit-title">🎮 Find GCD & LCM</div>
+                        <div class="input-row">
+                            <input type="number" class="tryit-input" id="gcdNum1" placeholder="First number" value="48">
+                            <input type="number" class="tryit-input" id="gcdNum2" placeholder="Second number" value="18">
+                        </div>
+                        <button class="btn" onclick="calculateGCDLCM()">Calculate</button>
+                        <div class="tryit-result" id="gcdResult">Click Calculate to see result</div>
+                    </div>
+                </div>
+
+                <!-- Modular Arithmetic -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔄</div>
+                        <h3>Modular Arithmetic</h3>
+                    </div>
+
+                    <div class="formula-box">
+                        <div>a ≡ b (mod m) means m divides (a-b)</div>
+                        <div>14 ≡ 2 (mod 12) - Clock arithmetic!</div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Modulo Operations</div>
+                        <div class="python-code">
+<span class="comment"># Basic modulo</span>
+<span class="function">print</span>(<span class="number">17</span> % <span class="number">5</span>)  <span class="comment"># 2 (remainder)</span>
+
+<span class="comment"># Modular exponentiation (efficient for large numbers)</span>
+<span class="keyword">def</span> <span class="function">mod_power</span>(a, b, m):
+    result = <span class="number">1</span>
+    a = a % m
+    <span class="keyword">while</span> b > <span class="number">0</span>:
+        <span class="keyword">if</span> b % <span class="number">2</span> == <span class="number">1</span>:
+            result = (result * a) % m
+        a = (a * a) % m
+        b = b // <span class="number">2</span>
+    <span class="keyword">return</span> result
+
+<span class="comment"># Find modular inverse (a * x ≡ 1 mod m)</span>
+<span class="keyword">def</span> <span class="function">mod_inverse</span>(a, m):
+    <span class="keyword">for</span> x <span class="keyword">in</span> <span class="function">range</span>(<span class="number">1</span>, m):
+        <span class="keyword">if</span> (a * x) % m == <span class="number">1</span>:
+            <span class="keyword">return</span> x
+    <span class="keyword">return</span> <span class="keyword">None</span>
+
+<span class="function">print</span>(<span class="string">f"Inverse of 3 mod 7: {mod_inverse(3, 7)}"</span>)  <span class="comment"># 5</span>
+                        </div>
+                    </div>
+
+                    <div class="tips-box" style="background: #FFF3CD; border-radius: 25px; padding: 20px; margin: 20px 0; border-left: 8px solid #FFD93D;">
+                        <div class="tips-title" style="color: #856404;">💡 Real World Uses</div>
+                        <div class="tip-item">✅ Cryptography (RSA algorithm)</div>
+                        <div class="tip-item">✅ Hash functions</div>
+                        <div class="tip-item">✅ Calendar calculations</div>
+                        <div class="tip-item">✅ Circular buffers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SETS & LOGIC SECTION ========== -->
+        <div class="topic-section" id="sets">
+            <h2 class="section-title">🎯 Sets & Logic</h2>
+            <div class="cards-grid">
+                
+                <!-- Set Operations -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">🎯</div>
+                        <h3>Set Operations</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div class="sets-container">
+                            <div class="set-circle-150" data-label="Set A">
+                                <div class="set-element-circle">1</div>
+                                <div class="set-element-circle">2</div>
+                                <div class="set-element-circle">3</div>
+                                <div class="set-element-circle">4</div>
+                            </div>
+                            <div class="set-circle-150" data-label="Set B">
+                                <div class="set-element-circle">3</div>
+                                <div class="set-element-circle">4</div>
+                                <div class="set-element-circle">5</div>
+                                <div class="set-element-circle">6</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Python Set Operations</div>
+                        <div class="python-code">
+A = {<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>}
+B = {<span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>}
+
+<span class="comment"># Union (all elements in either set)</span>
+<span class="function">print</span>(A | B)  <span class="comment"># {1,2,3,4,5,6}</span>
+
+<span class="comment"># Intersection (elements in both sets)</span>
+<span class="function">print</span>(A & B)  <span class="comment"># {3,4}</span>
+
+<span class="comment"># Difference (elements in A but not in B)</span>
+<span class="function">print</span>(A - B)  <span class="comment"># {1,2}</span>
+
+<span class="comment"># Symmetric difference (elements in either but not both)</span>
+<span class="function">print</span>(A ^ B)  <span class="comment"># {1,2,5,6}</span>
+
+<span class="comment"># Subset check</span>
+<span class="function">print</span>({<span class="number">1</span>, <span class="number">2</span>}.issubset(A))  <span class="comment"># True</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Boolean Logic -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">⚙️</div>
+                        <h3>Boolean Logic</h3>
+                    </div>
+
+                    <div class="formula-box">
+                        <div>AND: True only if both True</div>
+                        <div>OR: True if at least one True</div>
+                        <div>NOT: Flips True/False</div>
+                        <div>XOR: True if exactly one True</div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Truth Table</div>
+                        <div class="python-code">
+<span class="function">print</span>(<span class="string">"A     B     AND   OR    XOR"</span>)
+<span class="keyword">for</span> a <span class="keyword">in</span> [<span class="keyword">True</span>, <span class="keyword">False</span>]:
+    <span class="keyword">for</span> b <span class="keyword">in</span> [<span class="keyword">True</span>, <span class="keyword">False</span>]:
+        <span class="function">print</span>(<span class="string">f"{a} {b}  {a and b}   {a or b}   {a ^ b}"</span>)
+
+<span class="comment"># De Morgan's Laws</span>
+<span class="comment"># not (A and B) = (not A) or (not B)</span>
+<span class="comment"># not (A or B) = (not A) and (not B)</span>
+
+<span class="comment"># Boolean in conditionals</span>
+age = <span class="number">25</span>
+has_license = <span class="keyword">True</span>
+can_drive = age >= <span class="number">18</span> <span class="keyword">and</span> has_license
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== PROBABILITY SECTION ========== -->
+        <div class="topic-section" id="probability">
+            <h2 class="section-title">🎲 Probability & Statistics</h2>
+            <div class="cards-grid">
+                
+                <!-- Basic Probability -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">🎲</div>
+                        <h3>Basic Probability</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div class="probability-demo">
+                            <div class="coin-120" onclick="flipCoin(this)">
+                                <span id="coinFace">H</span>
+                            </div>
+                            <div class="dice-100" id="dice" onclick="rollDice()">
+                                <div class="dot-circle"></div>
+                                <div class="dot-circle"></div>
+                                <div class="dot-circle"></div>
+                                <div class="dot-circle"></div>
+                                <div class="dot-circle"></div>
+                                <div class="dot-circle"></div>
+                                <div class="dot-circle"></div>
+                                <div class="dot-circle"></div>
+                                <div class="dot-circle"></div>
+                            </div>
+                        </div>
+                        <div class="probability-output" id="probabilityResult">
+                            Click coin or dice to try!
+                        </div>
+                    </div>
+
+                    <div class="formula-box">
+                        <div>P(event) = favorable outcomes / total outcomes</div>
+                        <div>Coin: P(H) = 1/2 = 0.5</div>
+                        <div>Dice: P(6) = 1/6 ≈ 0.167</div>
+                    </div>
+                </div>
+
+                <!-- Permutations & Combinations -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔄</div>
+                        <h3>Permutations & Combinations</h3>
+                    </div>
+
+                    <div class="formula-box">
+                        <div>Permutations: P(n,r) = n!/(n-r)!</div>
+                        <div>Combinations: C(n,r) = n!/(r!(n-r)!)</div>
+                        <div>Order matters for permutations</div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Python Code</div>
+                        <div class="python-code">
+<span class="keyword">import</span> math
+<span class="keyword">from</span> itertools <span class="keyword">import</span> permutations, combinations
+
+<span class="comment"># Using math module</span>
+n, r = <span class="number">5</span>, <span class="number">2</span>
+<span class="function">print</span>(<span class="string">f"P({n},{r}) = {math.perm(n, r)}"</span>)  <span class="comment"># 20</span>
+<span class="function">print</span>(<span class="string">f"C({n},{r}) = {math.comb(n, r)}"</span>)  <span class="comment"># 10</span>
+
+<span class="comment"># Generate all permutations of 'ABC'</span>
+items = [<span class="string">'A'</span>, <span class="string">'B'</span>, <span class="string">'C'</span>]
+<span class="keyword">for</span> p <span class="keyword">in</span> permutations(items, <span class="number">2</span>):
+    <span class="function">print</span>(p)  <span class="comment"># ('A','B'), ('A','C'), ...</span>
+
+<span class="comment"># Generate all combinations</span>
+<span class="keyword">for</span> c <span class="keyword">in</span> combinations(items, <span class="number">2</span>):
+    <span class="function">print</span>(c)  <span class="comment"># ('A','B'), ('A','C'), ('B','C')</span>
+                        </div>
+                    </div>
+
+                    <div class="tips-box" style="background: #FFF3CD; border-radius: 25px; padding: 20px; margin: 20px 0; border-left: 8px solid #FFD93D;">
+                        <div class="tips-title" style="color: #856404;">💡 When to use</div>
+                        <div class="tip-item">✅ Permutations: order matters (passwords, arrangements)</div>
+                        <div class="tip-item">✅ Combinations: order doesn't matter (lottery, teams)</div>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">📊</div>
+                        <h3>Statistics</h3>
+                    </div>
+
+                    <div class="formula-box">
+                        <div>Mean = sum/n</div>
+                        <div>Median = middle value</div>
+                        <div>Mode = most frequent</div>
+                        <div>Variance = average of squared differences</div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Statistics in Python</div>
+                        <div class="python-code">
+<span class="keyword">import</span> statistics
+<span class="keyword">from</span> collections <span class="keyword">import</span> Counter
+
+data = [<span class="number">12</span>, <span class="number">15</span>, <span class="number">14</span>, <span class="number">10</span>, <span class="number">15</span>, <span class="number">16</span>, <span class="number">13</span>]
+
+<span class="comment"># Mean (average)</span>
+mean = <span class="function">sum</span>(data) / <span class="function">len</span>(data)
+<span class="function">print</span>(<span class="string">f"Mean: {mean:.2f}"</span>)
+
+<span class="comment"># Median (middle value)</span>
+sorted_data = <span class="function">sorted</span>(data)
+n = <span class="function">len</span>(sorted_data)
+<span class="keyword">if</span> n % <span class="number">2</span> == <span class="number">0</span>:
+    median = (sorted_data[n//<span class="number">2</span>-<span class="number">1</span>] + sorted_data[n//<span class="number">2</span>]) / <span class="number">2</span>
+<span class="keyword">else</span>:
+    median = sorted_data[n//<span class="number">2</span>]
+<span class="function">print</span>(<span class="string">f"Median: {median}"</span>)
+
+<span class="comment"># Mode (most frequent)</span>
+counter = Counter(data)
+mode = counter.most_common(<span class="number">1</span>)[<span class="number">0</span>][<span class="number">0</span>]
+<span class="function">print</span>(<span class="string">f"Mode: {mode}"</span>)
+
+<span class="comment"># Using statistics module</span>
+<span class="function">print</span>(<span class="string">f"Mean: {statistics.mean(data)}"</span>)
+<span class="function">print</span>(<span class="string">f"Stdev: {statistics.stdev(data):.2f}"</span>)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== GEOMETRY SECTION ========== -->
+        <div class="topic-section" id="geometry">
+            <h2 class="section-title">📐 Geometry</h2>
+            <div class="cards-grid">
+                
+                <!-- Coordinate Geometry -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">📍</div>
+                        <h3>Coordinate Geometry</h3>
+                    </div>
+
+                    <div class="formula-box">
+                        <div>Distance: √[(x₂-x₁)² + (y₂-y₁)²]</div>
+                        <div>Midpoint: ((x₁+x₂)/2, (y₁+y₂)/2)</div>
+                        <div>Slope: (y₂-y₁)/(x₂-x₁)</div>
+                    </div>
+
+                    <div class="tryit-box">
+                        <div class="tryit-title">📏 Distance & Midpoint</div>
+                        <div class="input-row">
+                            <input type="number" class="tryit-input" id="x1" placeholder="x₁" value="1">
+                            <input type="number" class="tryit-input" id="y1" placeholder="y₁" value="2">
+                        </div>
+                        <div class="input-row">
+                            <input type="number" class="tryit-input" id="x2" placeholder="x₂" value="4">
+                            <input type="number" class="tryit-input" id="y2" placeholder="y₂" value="6">
+                        </div>
+                        <button class="btn" onclick="calculateGeometry()">Calculate</button>
+                        <div class="tryit-result" id="geoResult">Click Calculate to see result</div>
+                    </div>
+                </div>
+
+                <!-- Area and Volume -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">📏</div>
+                        <h3>Area & Volume</h3>
+                    </div>
+
+                    <div class="formula-box">
+                        <div>Circle Area: πr²</div>
+                        <div>Rectangle Area: l × w</div>
+                        <div>Triangle Area: ½ × b × h</div>
+                        <div>Sphere Volume: ⁴⁄₃πr³</div>
+                        <div>Cylinder Volume: πr²h</div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Python Code</div>
+                        <div class="python-code">
+<span class="keyword">import</span> math
+
+<span class="keyword">def</span> <span class="function">circle_area</span>(r):
+    <span class="keyword">return</span> math.pi * r ** <span class="number">2</span>
+
+<span class="keyword">def</span> <span class="function">sphere_volume</span>(r):
+    <span class="keyword">return</span> (<span class="number">4</span>/<span class="number">3</span>) * math.pi * r ** <span class="number">3</span>
+
+<span class="keyword">def</span> <span class="function">cylinder_volume</span>(r, h):
+    <span class="keyword">return</span> math.pi * r ** <span class="number">2</span> * h
+
+<span class="function">print</span>(<span class="string">f"Circle area (r=5): {circle_area(5):.2f}"</span>)
+<span class="function">print</span>(<span class="string">f"Sphere volume (r=5): {sphere_volume(5):.2f}"</span>)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== ADVANCED SECTION ========== -->
+        <div class="topic-section" id="advanced">
+            <h2 class="section-title">🚀 Advanced Concepts</h2>
+            <div class="cards-grid">
+                
+                <!-- Bitwise Operations -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔌</div>
+                        <h3>Bitwise Operations</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div class="bits-container">
+                            <div class="bit-box">
+                                <div class="bit-value">1</div>
+                                <div class="bit-position">2³</div>
+                            </div>
+                            <div class="bit-box">
+                                <div class="bit-value">0</div>
+                                <div class="bit-position">2²</div>
+                            </div>
+                            <div class="bit-box">
+                                <div class="bit-value">1</div>
+                                <div class="bit-position">2¹</div>
+                            </div>
+                            <div class="bit-box">
+                                <div class="bit-value">1</div>
+                                <div class="bit-position">2⁰</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 1.5rem; margin-top: 10px;">Binary: 1011 = 11</div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Bitwise Operators</div>
+                        <div class="python-code">
+a = <span class="number">12</span>  <span class="comment"># Binary: 1100</span>
+b = <span class="number">10</span>  <span class="comment"># Binary: 1010</span>
+
+<span class="function">print</span>(<span class="string">f"a & b  = {a & b}"</span>)   <span class="comment"># AND: 1000 = 8</span>
+<span class="function">print</span>(<span class="string">f"a | b  = {a | b}"</span>)   <span class="comment"># OR:  1110 = 14</span>
+<span class="function">print</span>(<span class="string">f"a ^ b  = {a ^ b}"</span>)   <span class="comment"># XOR: 0110 = 6</span>
+<span class="function">print</span>(<span class="string">f"~a     = {~a}"</span>)      <span class="comment"># NOT: -13</span>
+<span class="function">print</span>(<span class="string">f"a << 1 = {a << 1}"</span>)  <span class="comment"># Left shift: 11000 = 24</span>
+<span class="function">print</span>(<span class="string">f"a >> 1 = {a >> 1}"</span>)  <span class="comment"># Right shift: 110 = 6</span>
+
+<span class="comment"># Useful bit tricks</span>
+<span class="keyword">def</span> <span class="function">is_power_of_two</span>(n):
+    <span class="keyword">return</span> n > <span class="number">0</span> <span class="keyword">and</span> (n & (n - <span class="number">1</span>)) == <span class="number">0</span>
+
+<span class="keyword">def</span> <span class="function">count_bits</span>(n):
+    <span class="keyword">return</span> <span class="function">bin</span>(n).count(<span class="string">'1'</span>)
+                        </div>
+                    </div>
+
+                    <div class="tips-box" style="background: #FFF3CD; border-radius: 25px; padding: 20px; margin: 20px 0; border-left: 8px solid #FFD93D;">
+                        <div class="tips-title" style="color: #856404;">💡 Real World Uses</div>
+                        <div class="tip-item">✅ Flags and permissions (Unix chmod)</div>
+                        <div class="tip-item">✅ Fast multiplication/division by 2</div>
+                        <div class="tip-item">✅ Graphics programming</div>
+                        <div class="tip-item">✅ Cryptography</div>
+                    </div>
+                </div>
+
+                <!-- Sequences and Series -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">📈</div>
+                        <h3>Sequences & Series</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div class="sequence-container">
+                            <div class="sequence-term">0</div>
+                            <div class="sequence-term">1</div>
+                            <div class="sequence-term">1</div>
+                            <div class="sequence-term">2</div>
+                            <div class="sequence-term">3</div>
+                            <div class="sequence-term">5</div>
+                            <div class="sequence-term">8</div>
+                            <div class="sequence-dots">...</div>
+                        </div>
+                    </div>
+
+                    <div class="formula-box">
+                        <div>Arithmetic: a, a+d, a+2d, ...</div>
+                        <div>Geometric: a, ar, ar², ...</div>
+                        <div>Fibonacci: F(n) = F(n-1) + F(n-2)</div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Fibonacci - 3 Methods</div>
+                        <div class="python-code">
+<span class="comment"># Method 1: Iterative</span>
+<span class="keyword">def</span> <span class="function">fib_iterative</span>(n):
+    a, b = <span class="number">0</span>, <span class="number">1</span>
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(n):
+        a, b = b, a + b
+    <span class="keyword">return</span> a
+
+<span class="comment"># Method 2: Recursive</span>
+<span class="keyword">def</span> <span class="function">fib_recursive</span>(n):
+    <span class="keyword">if</span> n <= <span class="number">1</span>:
+        <span class="keyword">return</span> n
+    <span class="keyword">return</span> fib_recursive(n-<span class="number">1</span>) + fib_recursive(n-<span class="number">2</span>)
+
+<span class="comment"># Method 3: Memoized (fastest)</span>
+<span class="keyword">from</span> functools <span class="keyword">import</span> lru_cache
+
+<span class="function">@lru_cache</span>(maxsize=<span class="keyword">None</span>)
+<span class="keyword">def</span> <span class="function">fib_memo</span>(n):
+    <span class="keyword">if</span> n <= <span class="number">1</span>:
+        <span class="keyword">return</span> n
+    <span class="keyword">return</span> fib_memo(n-<span class="number">1</span>) + fib_memo(n-<span class="number">2</span>)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Matrices -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔲</div>
+                        <h3>Matrices</h3>
+                    </div>
+
+                    <div class="visual-container">
+                        <div class="matrix">
+                            <div class="matrix-cell">1</div>
+                            <div class="matrix-cell">2</div>
+                            <div class="matrix-cell">3</div>
+                            <div class="matrix-cell">4</div>
+                            <div class="matrix-cell">5</div>
+                            <div class="matrix-cell">6</div>
+                            <div class="matrix-cell">7</div>
+                            <div class="matrix-cell">8</div>
+                            <div class="matrix-cell">9</div>
+                        </div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Matrix Operations</div>
+                        <div class="python-code">
+<span class="comment"># Matrix as list of lists</span>
+matrix = [
+    [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>],
+    [<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>],
+    [<span class="number">7</span>, <span class="number">8</span>, <span class="number">9</span>]
+]
+
+<span class="comment"># Access element at row 1, column 2</span>
+<span class="function">print</span>(matrix[<span class="number">1</span>][<span class="number">2</span>])  <span class="comment"># 6</span>
+
+<span class="comment"># Matrix addition</span>
+<span class="keyword">def</span> <span class="function">add_matrices</span>(A, B):
+    result = []
+    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="function">len</span>(A)):
+        row = []
+        <span class="keyword">for</span> j <span class="keyword">in</span> <span class="function">range</span>(<span class="function">len</span>(A[<span class="number">0</span>])):
+            row.append(A[i][j] + B[i][j])
+        result.append(row)
+    <span class="keyword">return</span> result
+
+<span class="comment"># Transpose</span>
+transpose = [[matrix[j][i] <span class="keyword">for</span> j <span class="keyword">in</span> <span class="function">range</span>(<span class="function">len</span>(matrix))] <span class="keyword">for</span> i <span class="keyword">in</span> <span class="function">range</span>(<span class="function">len</span>(matrix[<span class="number">0</span>]))]
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logarithms and Exponents -->
+                <div class="concept-card">
+                    <div class="card-header">
+                        <div class="card-icon">📈</div>
+                        <h3>Logarithms & Exponents</h3>
+                    </div>
+
+                    <div class="formula-box">
+                        <div>log_b(x) = y  means  b^y = x</div>
+                        <div>log(ab) = log(a) + log(b)</div>
+                        <div>log(a/b) = log(a) - log(b)</div>
+                        <div>log(a^n) = n × log(a)</div>
+                    </div>
+
+                    <div class="code-section">
+                        <div class="code-title">🐍 Python Code</div>
+                        <div class="python-code">
+<span class="keyword">import</span> math
+
+<span class="comment"># Natural log (base e)</span>
+<span class="function">print</span>(math.log(<span class="number">10</span>))     <span class="comment"># ln(10)</span>
+
+<span class="comment"># Log base 10</span>
+<span class="function">print</span>(math.log10(<span class="number">100</span>))  <span class="comment"># 2.0</span>
+
+<span class="comment"># Log base 2</span>
+<span class="function">print</span>(math.log2(<span class="number">8</span>))     <span class="comment"># 3.0</span>
+
+<span class="comment"># Log with custom base</span>
+<span class="comment"># log_a(b) = log(b) / log(a)</span>
+<span class="keyword">def</span> <span class="function">log_base</span>(x, base):
+    <span class="keyword">return</span> math.log(x) / math.log(base)
+
+<span class="comment"># Exponents</span>
+<span class="function">print</span>(math.exp(<span class="number">2</span>))       <span class="comment"># e²</span>
+<span class="function">print</span>(math.pow(<span class="number">2</span>, <span class="number">3</span>))    <span class="comment"># 8</span>
+<span class="function">print</span>(<span class="number">2</span> ** <span class="number">3</span>)           <span class="comment"># 8</span>
+
+<span class="comment"># Why logs matter in programming</span>
+<span class="comment"># Binary search: O(log n) steps for n elements</span>
+n = <span class="number">1000000</span>
+steps = math.log2(n)
+<span class="function">print</span>(<span class="string">f"Binary search needs ~{steps:.0f} steps"</span>)
+                        </div>
+                    </div>
+
+                    <div class="tips-box" style="background: #FFF3CD; border-radius: 25px; padding: 20px; margin: 20px 0; border-left: 8px solid #FFD93D;">
+                        <div class="tips-title" style="color: #856404;">💡 Why Logs Matter</div>
+                        <div class="tip-item">✅ Binary search: O(log n) time</div>
+                        <div class="tip-item">✅ Merge sort: O(n log n) time</div>
+                        <div class="tip-item">✅ Information theory (bits)</div>
+                        <div class="tip-item">✅ Algorithm complexity analysis</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <h3>🧮 Mathematics for Programming - Complete Guide</h3>
+        <p style="margin: 20px;">✨ Number Basics • Number Theory • Sets & Logic • Probability • Geometry • Advanced ✨</p>
+        <div>
+            <a href="index.html">🏠 Home</a>
+            <a href="python-main.html">🐍 Python</a>
+            <a href="oop-basics.html">🏛️ OOP</a>
+            <a href="dsa-fundamentals.html">🏗️ DSA</a>
+            <a href="memory-space.html">💾 Memory</a>
+            <a href="programs.html">📝 Programs</a>
+            <a href="maths.html">🧮 Maths</a>
+        </div>
+        <p style="margin-top: 30px;">🌟 Every concept with code examples and real programming applications! 🌟</p>
+    </footer>
+
+    <div id="messageContainer"></div>
+
+    <script>
+        // Message display
+        function showMessage(text) {
+            const container = document.getElementById('messageContainer');
+            const msg = document.createElement('div');
+            msg.className = 'message-box';
+            msg.textContent = text;
+            container.appendChild(msg);
+            setTimeout(() => msg.remove(), 2500);
+        }
+
+        // Topic switching
+        function showTopic(topicId) {
+            document.querySelectorAll('.topic-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.querySelectorAll('.topic-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(topicId).classList.add('active');
+            
+            showMessage(`📚 Showing: ${event.target.textContent}`);
+        }
+
+        // Divisibility checker
+        function checkDivisible() {
+            const num = parseInt(document.getElementById('divNum').value);
+            const divisor = parseInt(document.getElementById('divBy').value);
+            const result = document.getElementById('divResult');
+            
+            if (isNaN(num) || isNaN(divisor)) {
+                result.innerHTML = 'Please enter valid numbers!';
+                return;
+            }
+            
+            if (divisor === 0) {
+                result.innerHTML = 'Cannot divide by zero!';
+                return;
+            }
+            
+            const quotient = Math.floor(num / divisor);
+            const remainder = num % divisor;
+            
+            result.innerHTML = `
+                ${num} ÷ ${divisor} = ${quotient} remainder ${remainder}<br>
+                <strong>${num} is ${remainder === 0 ? '' : 'NOT'} divisible by ${divisor}</strong>
+            `;
+            
+            showMessage(`✅ Checked divisibility`);
+        }
+
+        // GCD/LCM calculator
+        function calculateGCDLCM() {
+            const a = parseInt(document.getElementById('gcdNum1').value);
+            const b = parseInt(document.getElementById('gcdNum2').value);
+            const result = document.getElementById('gcdResult');
+            
+            if (isNaN(a) || isNaN(b)) {
+                result.innerHTML = 'Please enter valid numbers!';
+                return;
+            }
+            
+            function gcd(x, y) {
+                while (y) {
+                    [x, y] = [y, x % y];
+                }
+                return Math.abs(x);
+            }
+            
+            const gcdVal = gcd(a, b);
+            const lcmVal = Math.abs(a * b) / gcdVal;
+            
+            result.innerHTML = `GCD(${a}, ${b}) = ${gcdVal}<br>LCM(${a}, ${b}) = ${lcmVal}`;
+            showMessage(`✅ Calculated GCD and LCM`);
+        }
+
+        // Geometry calculator
+        function calculateGeometry() {
+            const x1 = parseFloat(document.getElementById('x1').value);
+            const y1 = parseFloat(document.getElementById('y1').value);
+            const x2 = parseFloat(document.getElementById('x2').value);
+            const y2 = parseFloat(document.getElementById('y2').value);
+            const result = document.getElementById('geoResult');
+            
+            if ([x1, y1, x2, y2].some(isNaN)) {
+                result.innerHTML = 'Please enter valid numbers!';
+                return;
+            }
+            
+            const distance = Math.sqrt((x2-x1)**2 + (y2-y1)**2);
+            const midX = (x1 + x2) / 2;
+            const midY = (y1 + y2) / 2;
+            
+            result.innerHTML = `
+                <strong>Distance:</strong> ${distance.toFixed(2)}<br>
+                <strong>Midpoint:</strong> (${midX.toFixed(2)}, ${midY.toFixed(2)})<br>
+                <strong>Slope:</strong> ${(y2-y1)/(x2-x1) !== Infinity ? ((y2-y1)/(x2-x1)).toFixed(2) : 'undefined'}
+            `;
+            
+            showMessage(`📐 Calculated geometry`);
+        }
+
+        // Coin flip
+        function flipCoin(coin) {
+            coin.classList.add('flipping');
+            setTimeout(() => {
+                const face = Math.random() < 0.5 ? 'H' : 'T';
+                coin.querySelector('span').textContent = face;
+                coin.classList.remove('flipping');
+                
+                document.getElementById('probabilityResult').innerHTML = 
+                    `Coin landed on: <strong>${face === 'H' ? 'Heads' : 'Tails'}</strong> (${face})`;
+                showMessage(`🎲 Coin flipped`);
+            }, 500);
+        }
+
+        // Dice roll
+        function rollDice() {
+            const roll = Math.floor(Math.random() * 6) + 1;
+            const dice = document.getElementById('dice');
+            const dots = dice.children;
+            
+            for (let dot of dots) {
+                dot.classList.remove('active');
+            }
+            
+            const positions = {
+                1: [4],
+                2: [0, 8],
+                3: [0, 4, 8],
+                4: [0, 2, 6, 8],
+                5: [0, 2, 4, 6, 8],
+                6: [0, 1, 2, 6, 7, 8]
+            };
+            
+            positions[roll].forEach(pos => {
+                if (dots[pos]) {
+                    dots[pos].classList.add('active');
+                }
+            });
+            
+            document.getElementById('probabilityResult').innerHTML = 
+                `Dice rolled: <strong>${roll}</strong>`;
+            showMessage(`🎲 Dice rolled`);
+        }
+
+        // Initialize
+        window.onload = function() {
+            // Set initial dice to show 1
+            setTimeout(() => {
+                const dice = document.getElementById('dice');
+                const dots = dice.children;
+                for (let dot of dots) {
+                    dot.classList.remove('active');
+                }
+                if (dots[4]) dots[4].classList.add('active');
+            }, 100);
+        };
+    </script>
+</body>
+</html>
